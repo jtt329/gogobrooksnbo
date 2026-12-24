@@ -204,6 +204,15 @@ kbd{font:inherit;border:1px solid #fff8;border-radius:.345em;background:#102c3b7
  #settings td,#settings th{padding:.77em .12em;text-align:right;border-bottom:1px solid #ffffff22;white-space:nowrap}
  #settings th:first-child{text-align:left}
  #settings thead{color:var(--ice)}
+ #codeForm,#codeEnabled{display:flex;gap:.5em;align-items:stretch;min-width:0}
+ #courseCode{flex:1;min-width:0;width:0;padding:0 .8em;border-radius:.65em;border:1px solid #ffffff52;color:white;background:#061f32;font:inherit;font-size:max(16px,.88em);font-weight:650;user-select:text;-webkit-user-select:text;touch-action:manipulation}
+ #courseCode::placeholder{color:#cbdae2;opacity:1}
+ #courseCode:focus{outline:2px solid var(--ice);outline-offset:1px}
+ #courseCode[aria-invalid=true]{border-color:#ffae94;outline-color:#ffae94}
+ #codeForm button,#codeEnabled button{padding:0 1em;min-height:38px;color:var(--ice);border-color:#5cffdf66;background:#5cffdf12}
+ #codeEnabled{align-items:center;justify-content:space-between}
+ #codeEnabled span{color:var(--ice);font-size:.86em;font-weight:800;text-align:left}
+ #settings #codeError{color:#ffcab6;font-weight:700;margin-top:-.42em;text-align:left}
  #settings .danger{font-weight:800;color:#ffd6c9;background:#582d30;border-color:#ff998599}
  #settings #confirmClear{background:#ffae94;color:#401e1e}
  #settings .primary{font-size:1em}
@@ -265,7 +274,7 @@ kbd{font:inherit;border:1px solid #fff8;border-radius:.345em;background:#102c3b7
  </div></div>
  <div class="raceOptions">
   <div class="modes"><button id="normal" class="mode">Normal</button><button id="hard" class="mode">Hard</button></div>
-  <button class="challenge" id="raceBest" aria-pressed="true" aria-describedby="personal">Race best<i></i></button>
+  <button class="challenge" id="raceBest" aria-pressed="false" aria-describedby="personal">Race best<i></i></button>
   <div id="lockBadge" hidden><svg aria-hidden="true"><use href="#lockico"/></svg>Locked</div>
  </div>
  <div id="times" class="target"><span id="target"></span><span id="personal"></span></div>
@@ -311,7 +320,7 @@ kbd{font:inherit;border:1px solid #fff8;border-radius:.345em;background:#102c3b7
  <div class="eyebrow"><i class="lines"></i><span id="panelCourse">Malaga Loop</span></div>
  <h2 id="title">Paused</h2><div id="finishGoal" role="status" hidden></div><p id="result"></p>
  <div id="breakdown" hidden><div>Ride time<b id="rideTime"></b></div><div>High fives<b id="handTime"></b></div><div><span id="bestLabel">Best</span><b id="bestTime"></b></div></div>
- <button id="pauseRival" class="challenge" aria-pressed="true" hidden>Race best<i></i></button>
+ <button id="pauseRival" class="challenge" aria-pressed="false" hidden>Race best<i></i></button>
  <button id="resume" class="primary">Resume</button>
  <button id="advance" class="primary" hidden><span id="advanceName"></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
  <button id="retry" class="secondary">Ride again</button>
@@ -328,6 +337,12 @@ kbd{font:inherit;border:1px solid #fff8;border-radius:.345em;background:#102c3b7
     <tr><th scope="row">The Cove</th><td id="pb20"></td><td id="pb21"></td></tr>
    </tbody>
   </table>
+  <form id="codeForm" autocomplete="off">
+   <input id="courseCode" type="text" aria-label="Course code" aria-errormessage="codeError" placeholder="Course code" maxlength="24" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go">
+   <button class="secondary" type="submit">Apply</button>
+  </form>
+  <p id="codeError" role="alert" hidden>That code didn’t work. Try again.</p>
+  <div id="codeEnabled" hidden><span role="status">All courses unlocked</span><button class="secondary" id="disableCode">Turn off</button></div>
   <button id="clearTimes" class="secondary danger">Clear best times</button>
   <button id="closeSettings" class="primary" autofocus>Done</button>
  </div>
@@ -3982,7 +3997,7 @@ function droneView(d,portrait,asp){
  }
  return {eye,target,fov:span}
 }
-function drawFrame(w,h){
+function drawFrame(w,h,phone=false){
  const r=R,d=preview?preview.d:r.d,home=state==='home',rideT=activeTime;
  const near5=(!home&&!preview)&&r.items.find(it=>it.k==='five'&&Math.abs(it.z-d)<12);
  const reach=near5?smooth(1-Math.abs(near5.z-d)/4)*smooth((r.lane-rightEdge+.64)/.55):0;
@@ -3990,11 +4005,24 @@ function drawFrame(w,h){
  const reachWheel=(bike?.454:.355)*(who?.895:1),contact=1-clamp(r.jump*3);
  const frontH=bump(d+reachWheel,x),rearH=bump(d-reachWheel,x),rise=(frontH+rearH)*.5*contact;
  const corner=smooth(1-nearestTurn(d)/18),bounce=.008*sin(d*2.06)+rise*.43;
- let back=4.177+corner*.45,eye=at(d-back,mix(x,laneX(0,d),.19),2.174+.267*r.jump+bounce+corner*.21);
+ // More height gives a clear sightline over the helmet on downhill runs.
+ // Pull back less in landscape, where the sides of the road are already visible.
+ const wide=phone&&!home&&!preview?(portrait?1:.64):0;
+ const back=4.177+corner*.45+.33*wide;
+ let eye=at(d-back,mix(x,laneX(0,d),.19),2.174+.267*r.jump+bounce+corner*.21+wide*(.615+.155*corner));
  let target=at(d+4.12,mix(x,laneX(0,d),.39),1.073+r.jump*.26+bounce*.58);
  const follow=at(d,x,.771+r.jump*.573);
- target=lerp(target,vadd(eye,sub(follow,eye),1.895),portrait?.70:.23);
- let fov=(portrait?1.176:.927)+.072*smooth(r.boost*2.7)+corner*.091;
+ target=lerp(target,vadd(eye,sub(follow,eye),1.895),portrait?.70-.22*wide:.23);
+ if(wide&&corner&&(!cam||r.fall)){
+  // Ease into the upcoming street. Keeping the boom relative to the rider
+  // avoids a sudden close-up when the inside lane follows a tighter arc.
+  const ahead=unit(sub(pt(d+9),pt(d-2))),blend=corner*wide*.94;
+  for(const k of [0,2]){
+   eye[k]=mix(eye[k],follow[k]-ahead[k]*back,blend);
+   target[k]=mix(target[k],follow[k]+ahead[k]*4.35,blend)
+  }
+ }
+ let fov=(portrait?1.176:.927)+.072*smooth(r.boost*2.7)+corner*.091+.08*wide;
  let rollCam=-.031*r.steer+.058*corner;
  if(home){
   const drift=sin(rideT*.34),distance=portrait?3.12:course?3.491:4.34;
@@ -4006,12 +4034,12 @@ function drawFrame(w,h){
  }else if(preview){
   ({eye,target,fov}=droneView(d,portrait,asp));rollCam=0
  }else if(cam&&!r.fall){
-  fov=(portrait?1.415:1.085)+.089*smooth(r.boost*2);
+  fov=(portrait?1.415:1.085)+.089*smooth(r.boost*2)+.08*wide;
   let h0=(who?1.278:1.432)-(bike?.092:0);
   eye=at(d-.065,x,h0+r.jump*.79+bounce);
   target=at(d+5.36,mix(x,laneX(0,d),.19),h0-.647+r.jump*.46);
   let front=unit(sub(target,eye)),u=unit(cross(front,Y)),top=cross(u,front),scale=clamp(asp, .66,1.372);
-  const span=.947/scale/Math.tan(fov*.5)*.541;
+  const span=.947/scale/Math.tan(fov*.5)*.541*(1+.07*wide);
   frame(vadd(vadd(eye,front,span),top,-span*Math.tan(fov*.5)*.68),u,top,mul(front,-1),()=>bars(who,bike,r.steer))
  }
  if(!preview&&(!cam||home||r.fall)){
@@ -4362,10 +4390,12 @@ function save(k,v){
 let audio=null,music=null,source=null,sound=pref('audio','1')!=='0',making=false;
 let pausedFrom='race',lastFrame=0,quality=1,slowFrames=0,homeDraw=0,started=false;
 const mobile=matchMedia('(pointer: coarse)').matches||innerWidth<800;
+// Use CSS pixels so changes to internal rendering resolution don't move the camera.
+const phoneCamera=matchMedia('(max-width: 680px), (pointer: coarse) and (max-height: 680px) and (max-width: 1024px)');
 const fmt=x=>Math.floor(x/60)+':'+(Math.floor(x*100%6000)/100).toFixed(2).padStart(5,'0');
 const timeKey=(vehicle=bike,c=course,h=hard)=>['loop.','shores.','cove.'][c]+(h?'hard':'normal')+'.'+(vehicle?'bike':'scoot');
 const record=(vehicle=bike)=>+pref(timeKey(vehicle),0);
-let raceBest=pref('raceBest','1')!=='0';
+let raceBest=pref('raceBest')==='1';
 // Preserve vehicle-specific PBs. The course rival is the faster of the
 // two vehicles for this difficulty. Older saves contain only the time.
 function recordHolder(){
@@ -4383,7 +4413,10 @@ function recordHolder(){
 // Keep existing PBs for the ghost. The new challenge starts with just
 // Malaga and advances only on a qualifying finish of the current course.
 const progressKey=(h=hard)=>'unlocked.'+(h?'hard':'normal');
+// Keep the optional shortcut separate from both earned progress and records.
+const codeActive=()=>pref('coursePass')==='1';
 function unlocked(h=hard){
+ if(codeActive())return 2;
  const level=Number(pref(progressKey(h),0));
  return level===1||level===2?level:0
 }
@@ -4414,10 +4447,33 @@ function showProgress(){
   bestControls()
  }
 }
+function codeControls(){
+ const active=codeActive();
+ $('courseCode').value='';
+ $('courseCode').setAttribute('aria-invalid','false');
+ show('codeError',false);
+ show('codeForm',!active);show('codeEnabled',active);
+}
+function applyCode(e){
+ e.preventDefault();
+ if(!$('settings').open||$('scoresPage').hidden)return;
+ const field=$('courseCode');
+ if(field.value.replace(/[\s-]/g,'').toUpperCase()!=='GOGOBO'){
+  field.setAttribute('aria-invalid','true');show('codeError',true);
+  field.focus();field.select();return
+ }
+ save('coursePass','1');
+ showProgress();codeControls();$('closeSettings').focus({preventScroll:true})
+}
+function disableCode(){
+ save('coursePass',null);
+ showProgress();codeControls();$('closeSettings').focus({preventScroll:true})
+}
 function settingsPage(confirming=false){
  show('scoresPage',!confirming);show('confirmPage',confirming);
  label('settingsTitle',confirming?'Clear best times?':'Settings');
  if(!confirming){
+  codeControls();
   for(let c=0;c<3;c++)for(let h=0;h<2;h++){
    const best=Math.min(...[0,1].map(v=>Number(pref(timeKey(v,c,h)))).filter(t=>Number.isFinite(t)&&t>0));
    label('pb'+c+h,Number.isFinite(best)?fmt(best):'—')
@@ -4432,6 +4488,7 @@ function openSettings(){
 }
 function resetTimes(){
  if(!$('settings').open||$('confirmPage').hidden)return;
+ save('coursePass',null);
  for(let h=0;h<2;h++){
   save(progressKey(h),null);
   for(let c=0;c<3;c++)for(let v=0;v<2;v++){
@@ -4495,7 +4552,7 @@ function sceneReady(){
  size();started=true;loadingScene=false;lastFrame=0;homeDraw=0;
  const action=pendingAction;pendingAction=null;
  if(action)action();
- drawFrame(canvas.width,canvas.height);show('streetStill',false);
+ drawFrame(canvas.width,canvas.height,phoneCamera.matches);show('streetStill',false);
  requestAnimationFrame(loop)
 }
 function selectCourse(i){
@@ -4641,7 +4698,7 @@ function start(){
 function pause(){
  if(!['ready','race'].includes(state))return;
  releaseSteer();pausedFrom=state;state='pause';hush();sync();label('title','Paused');show('resume',true);label('retry','Restart');
- label('result','Tap to change lanes or hold to steer. '+(R.rival?'The gold crown marks the best time. You can ride through it. ':'')+'Both rides jump the same. Jump over small obstacles, snakes, dogs, balls and seals. Steer around birds.'+(course!==1||hard?' Dodge cars or lose five seconds.':'')+' Grab pizza, tacos, milkshakes or arrows for speed. Use the far right lane for sidewalk high fives worth two seconds each.');
+ label('result','Tap to change lanes or hold to steer. '+(R.rival?'Race best shows a ghost with a gold crown. You can ride through it. ':'')+'Both rides jump the same. Jump over small obstacles, snakes, dogs, balls and seals. Steer around birds.'+(course!==1||hard?' Dodge cars or lose five seconds.':'')+' Grab pizza, tacos, milkshakes or arrows for speed. Use the far right lane for sidewalk high fives worth two seconds each.');
  $('resume').focus({preventScroll:true})
 }
 function resume(){if(state!=='pause')return;state=pausedFrom;lastFrame=0;sync();wake();soundtrack()}
@@ -4685,10 +4742,15 @@ function bind(){
    if(state!=='finish'||!R.justUnlocked)return;
    const next=R.justUnlocked;state='home';selectCourse(next);$('go').focus({preventScroll:true})
   },
-  settingsButton:openSettings,closeSettings:()=>$('settings').close(),
+  settingsButton:openSettings,closeSettings:()=>$('settings').close(),disableCode,
   clearTimes:()=>settingsPage(true),cancelClear:()=>settingsPage(),confirmClear:resetTimes
  });
  for(let k in clicks)$(k).onclick=clicks[k];
+ $('codeForm').onsubmit=applyCode;
+ $('courseCode').oninput=()=>{
+  $('courseCode').setAttribute('aria-invalid','false');show('codeError',false)
+ };
+ $('settings').addEventListener('close',()=>{$('courseCode').value=''});
  show('full',!!document.fullscreenEnabled);
  for(let [k,fn]of [['west',()=>move(-1)],['east',()=>move(1)],['jump',leap]]){
   const button=$(k);
@@ -4732,7 +4794,11 @@ function bind(){
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
  window.addEventListener('blur',pause);
  window.addEventListener('storage',e=>{
-  if(state==='home'&&(!e.key||e.key.startsWith('dash3d.')))showProgress()
+  if(state==='home'&&(!e.key||e.key.startsWith('dash3d.'))){
+   if(!e.key||e.key==='dash3d.raceBest')raceBest=pref('raceBest')==='1';
+   if($('settings').open&&(!e.key||e.key==='dash3d.coursePass'))codeControls();
+   showProgress()
+  }
  });
  window.addEventListener('resize',()=>{homeDraw=0;lastFrame=0;paintStill=true});
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();started=false;failure('Graphics interrupted. Refresh to reopen the ride.')});
@@ -4758,7 +4824,7 @@ function loop(t){
   homeDraw=t
  }else if(state==='map'&&preview?.playing){activeTime+=dt;stepTour(dt)}else if(!paintStill){requestAnimationFrame(loop);return}
  if(paintStill){size();paintStill=false}
- drawFrame(canvas.width,canvas.height);
+ drawFrame(canvas.width,canvas.height,phoneCamera.matches);
  requestAnimationFrame(loop)
 }
 function imageData(url){return new Promise((resolve,reject)=>{let a=new Image();a.onload=()=>resolve(a);a.onerror=reject;a.src=url})}
@@ -4784,7 +4850,7 @@ boot().catch(e=>{console.error(e);failure('Unable to load the 3D scene. '+(e.mes
 </script><script>
 // Keep the downloadable game entirely offline. Only this website checks for releases.
 (() => {
-  const build = '0c22f2a45773d858';
+  const build = '276c5ef5061e339e';
   const home = document.getElementById('home');
   const settings = document.getElementById('settings');
   let pending = '', busy = false, leaving = false;
