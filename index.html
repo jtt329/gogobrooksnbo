@@ -45,14 +45,11 @@ kbd{font:inherit;border:1px solid #fff8;border-radius:.345em;background:#102c3b7
 .timebox{left:var(--edge);border-radius:.83em;padding:.593em .94em}
 #clock{font-size:1.72em;font-weight:880;letter-spacing:-.037em;font-style:italic;color:white;line-height:1.06}
 #best{font-size:.611em;letter-spacing:.075em;color:var(--sun);font-weight:800;text-transform:uppercase;margin-top:.312em}
-.progress{left:50%;transform:translateX(-50%);width:min(33vw,21em);padding:.73em 1em .862em;border-radius:.94em}
-.prow{display:flex;align-items:center;justify-content:space-between;font-weight:690;font-size:.744em;gap:.83em}
-#left{color:#b7f9ef}
-.track{height:.31em;border-radius:.312em;background:#fff4;position:relative;margin-top:.54em}
-#fill{position:relative;height:100%;background:var(--ice);border-radius:.4em}#fill:after{content:'';position:absolute;right:-.266em;top:-.15em;background:white;height:.61em;width:.61em;border-radius:50%}
-.lanes{position:relative;width:5.75em;height:.34em;margin:.56em auto 0;background:radial-gradient(circle at center,#fff8 .148em,transparent .165em) left center/20% 100% repeat-x}
-#laneMarker{display:block;width:20%;height:100%;transition:transform .105s ease-out}
-#laneMarker:before{content:'';display:block;width:73%;margin:auto;height:100%;background:var(--sun);border-radius:.4em;box-shadow:0 0 .42em #ffcb413f}
+.progress{left:50%;transform:translateX(-50%);width:min(30vw,19em);display:flex;align-items:center;gap:.8em;padding:.53em .88em;border-radius:2em}
+#left{color:#b7f9ef;font-size:.74em;font-weight:700;min-width:4em;text-align:right}
+.track{flex:1;height:5px;border-radius:6px;background:#fff4;position:relative}
+#fill{position:relative;height:100%;width:0;background:var(--ice);border-radius:inherit}
+#fill:after{content:'';position:absolute;right:0;top:50%;transform:translate(50%,-50%);background:white;height:9px;width:9px;border-radius:50%;box-shadow:0 0 0 1px #0b253c66}
 #call{position:absolute;top:21%;width:100%;text-align:center;color:var(--sun);font-size:1.61em;font-weight:980;font-style:italic;letter-spacing:-.04em;text-shadow:0 .091em 0 #092539,0 2px 15px #09253988}
 #call.ready{font-size:5.63em;top:22%}
 #touch{position:absolute;bottom:max(4.1vh,env(safe-area-inset-bottom),12px);left:var(--edge);right:var(--edge);display:flex;gap:1.2em;align-items:center}
@@ -84,8 +81,6 @@ kbd{font:inherit;border:1px solid #fff8;border-radius:.345em;background:#102c3b7
  #mast .logo{width:min(64vw,15em);margin-top:.5em}
  #mast .eyebrow{margin-bottom:.76em;font-size:.62em}
  .course{justify-content:center}
- .progress{top:calc(var(--top) + 4.7em);width:89vw;padding:.55em .84em}
- #call{top:27%}
  .timebox{padding:.54em .86em}#clock{font-size:1.45em}.disk{width:41px;height:41px}
 }
 @media(max-height:535px) and (min-aspect-ratio:95/100){
@@ -94,7 +89,7 @@ kbd{font:inherit;border:1px solid #fff8;border-radius:.345em;background:#102c3b7
  #mast .logo{width:16em}
  #mast .eyebrow{margin-bottom:.842em}.pick{height:4.15em}.ride small{font-size:.777em}
  #hud{font-size:12px}.disk{width:37px;height:37px}
- .progress{width:31vw}#call{top:25%}.card{font-size:min(3.8vh,16px)}
+ #call{top:25%}.card{font-size:min(3.8vh,16px)}
 }
 @media(min-height:536px) and (min-aspect-ratio:95/100){
  #mast{margin-bottom:.5em}#mast .eyebrow{margin-bottom:1.46em}
@@ -151,7 +146,17 @@ kbd{font:inherit;border:1px solid #fff8;border-radius:.345em;background:#102c3b7
  .route{width:7.66em}.radar{top:calc(var(--top) + 4.44em)}#legend{font-size:12px}
 }
 @media(max-width:680px){#full{display:none}.radar{display:none}#legend .route{display:none}#legend{gap:.8em}}
-@media(max-width:585px) and (min-aspect-ratio:95/100){.progress{top:auto;bottom:var(--top);width:39vw}.prow{font-size:.69em}}
+/* Keep the road clear in portrait and in short landscape viewports.
+   Controls and progress share the same safe-area baseline. */
+@media(max-width:680px),(max-height:535px),(max-aspect-ratio:94/100),(pointer:coarse) and (max-width:1024px){
+ #hud{--progress-bottom:calc(env(safe-area-inset-bottom,0px) + 10px)}
+ .progress{top:auto;bottom:var(--progress-bottom);width:min(82vw,480px);padding:0;border:0;box-shadow:none;background:none}
+ .track{height:4px;background:#092237a8;box-shadow:0 0 0 1px #fff5,0 1px 3px #00162555}
+ #fill:after{width:8px;height:8px}
+ #rivalMark{width:8px;height:8px}
+ #left,.radar{display:none}
+ #touch{bottom:max(4.1vh,calc(var(--progress-bottom) + 18px))}
+}
 @media(max-height:340px){.radar{display:none}#pick{gap:.38em}}
 #viewPref{font-size:.68em;font-weight:780;padding:.444em .06em;color:#fff}
  #viewPref svg{color:var(--ice);width:1.41em}
@@ -273,7 +278,7 @@ kbd{font:inherit;border:1px solid #fff8;border-radius:.345em;background:#102c3b7
 <div id="boost"></div>
 <div id="hud" class="layer" hidden>
  <div class="timebox"><div id="clock">0:00.00</div><div id="best">Under 2:00</div></div>
- <div class="progress"><div class="prow"><span id="street"></span><span id="left"></span></div><div class="track"><div id="fill"></div><i id="rivalMark" hidden></i></div><div class="lanes" aria-hidden="true"><i id="laneMarker"></i></div></div>
+ <div class="progress"><div class="track" id="courseProgress" role="progressbar" aria-label="Course progress" aria-valuenow="0"><div id="fill"></div><i id="rivalMark" hidden></i></div><span id="left"></span></div>
  <div class="radar"><svg class="route" viewBox="-190 -58 650 292" aria-label="Position on course">
  <path id="trackBack"/><path id="trackSoFar" pathLength="1"/>
  <circle id="flag" cx="0" cy="0" r="20"/><circle id="riderDot" r="23"/></svg></div>
@@ -4467,13 +4472,6 @@ const tourSets=[loopStops,
  [[0,'Prospect Street fork'],[39,'Down to Coast Boulevard'],[112,'The Cave Store',1],[143,'Goldfish Point'],[216,'Brockton Villa',-1],[243,'Sandstone bluffs',1],[279,'La Jolla Cove'],[308,'Lifeguard lookout',1],[341,'Cove Hotel',-1],[408,'Ellen Browning Scripps Park'],[536,'Shell Beach'],[670,'Coast walk'],[716,'Children’s Pool',1],[725,'Finish straight']]
  ];
 let stops=loopStops,stopIndex=0,loadingScene=false;
-function streetName(d){
- const list=seaside[course-1].turns;
- for(let [z,l,n] of list)if(d<z&&z-d<22)return (l==='L'?'↰  ':'↱  ')+n;
- if(d>END-26)return 'Finish straight';
- if(course===2)return d<107?'Coast Boulevard':d<132?'The Cave Store':d<206?'Goldfish Point':d<249?'Brockton Villa':d<370?'La Jolla Cove':d<548?'Scripps Park':d<607?'Shell Beach':d<680?'Coast Boulevard':'Children’s Pool';
- return d<50?'Calle de la Plata':d<121?'Avenida de la Playa':d<182?'Camino del Sol':d<217?'Vallecitos':d<317?'Kellogg Park':d<382?'Camino del Oro':d<409?'↱  Turn inland':'El Paseo Grande'
-}
 function viewLabel(){
  label('viewName',cam?'First person':'Chase view');
  $('viewPref').setAttribute('aria-pressed',String(!!cam))
@@ -4614,16 +4612,20 @@ function toggleCam(){
   cam=1-cam;viewLabel();save('view',cam);R.msg=cam?'FIRST PERSON':'CHASE VIEW';R.notice=.64
  }
 }
+let displayedProgress=0;
 function hud(){
  let r=R,ready=state==='ready';
  label('clock',fmt(score()));label('left',Math.max(0,Math.ceil(END-r.d))+' m');
- label('street',course?streetName(r.d):r.d<STOP-37?'Camino Playa Malaga':r.d<STOP?'↰  Playa Veracruz':r.d<TURN-36?'Av. Playa Veracruz':r.d<TURN?'↰  Playa Malaga':r.d<END-60?'Camino Playa Malaga':'Finish straight');
- plot('riderDot',r.d);$('trackSoFar').setAttribute('stroke-dasharray',clamp(r.d/END)+' 1');
- $('laneMarker').style.transform='translateX('+((r.goal-leftEdge)*100)+'%)';
+ const fraction=clamp(r.d/END),percent=Math.floor(fraction*100);
+ if(percent!==displayedProgress){
+  displayedProgress=percent;
+  $('courseProgress').setAttribute('aria-valuenow',String(percent))
+ }
+ plot('riderDot',r.d);$('trackSoFar').setAttribute('stroke-dasharray',fraction+' 1');
  const hasRival=!!(r.showRival&&r.rival);
  show('rivalMark',hasRival);
  if(hasRival)$('rivalMark').style.left=100*rivalDistance(r.rival,r.sec)/END+'%';
- $('fill').style.width=100*clamp(r.d/END)+'%';
+ $('fill').style.width=100*fraction+'%';
  $('call').className=ready?'ready':'';
  label('call',ready?String(Math.ceil(r.count)):r.notice>0?r.msg:'');
  $('boost').style.opacity=r.flash*2.41+(r.boost>0?.176:0)
@@ -4782,7 +4784,7 @@ boot().catch(e=>{console.error(e);failure('Unable to load the 3D scene. '+(e.mes
 </script><script>
 // Keep the downloadable game entirely offline. Only this website checks for releases.
 (() => {
-  const build = '9880608a8e0be66e';
+  const build = '0c22f2a45773d858';
   const home = document.getElementById('home');
   const settings = document.getElementById('settings');
   let pending = '', busy = false, leaving = false;
