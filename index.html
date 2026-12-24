@@ -164,8 +164,8 @@ kbd{font:inherit;border:1px solid #fff8;border-radius:.345em;background:#102c3b7
 @media(max-height:340px){.radar{display:none}#pick{gap:.38em}}
 #viewPref{font-size:.68em;font-weight:780;padding:.444em .06em;color:#fff}
  #viewPref svg{color:var(--ice);width:1.41em}
- .courses{display:grid;grid-template-columns:1.07fr 1.29fr .87fr;border-color:#fff6;background:#091f32ee}
- .courses .mode{font-size:.78em;height:3.42em;letter-spacing:-.016em;white-space:nowrap}
+ .courses{display:grid;grid-template-columns:1.07fr 1.29fr .87fr;grid-auto-rows:2.67em;border-color:#fff6;background:#091f32ee}
+ .courses .mode{font-size:.78em;height:auto;letter-spacing:-.016em;white-space:nowrap}
  .courses .mode[aria-pressed=true]{background:#fff;color:#072137;box-shadow:inset 0 -.24em 0 var(--ice)}
  .courses .mode:hover:not([aria-pressed=true]){background:#ffffff18}
  .course{margin:-.28em .12em -.2em;gap:.51em}
@@ -173,22 +173,27 @@ kbd{font:inherit;border:1px solid #fff8;border-radius:.345em;background:#102c3b7
  #pick{gap:.59em}
  @media(min-aspect-ratio:95/100){#home{font-size:min(1.72vw,2.34vh,23px)}}
  @media(max-aspect-ratio:94/100){#home{font-size:min(4.19vw,1.85vh,21px)}#pick{gap:.65em}#veil{background:linear-gradient(0deg,#09243afc 0%,#0a253bf5 42%,#09203218 67%,transparent 74%,#0519256a)}}
- @media(max-height:535px) and (min-aspect-ratio:95/100){#home{font-size:min(2.98vh,2.45vw)}#pick{gap:.49em}.courses .mode{font-size:.83em;height:2.94em}}
+ @media(max-height:535px) and (min-aspect-ratio:95/100){#home{font-size:min(2.98vh,2.45vw)}#pick{gap:.49em}.courses{grid-auto-rows:2.44em}.courses .mode{font-size:.83em}}
  /* Keep course and mode buttons in place when a preview is locked. */
  #pick{--space:.59em;gap:var(--space)}
  #rideArea{display:grid}
  #rideSetup,#lockInfo{grid-area:1/1}
  #rideSetup{display:flex;flex-direction:column;gap:var(--space)}
  #pick[data-locked=true] #rideSetup{visibility:hidden}
- .courses .mode{gap:.27em}
+ .courses .mode{gap:.27em;align-self:stretch}
  .courses .mode svg{display:none;width:.99em;height:1.08em}
- .courses .mode[data-locked=true]{font-size:.735em;height:auto;align-self:stretch}
+ .courses .mode[data-locked=true]{font-size:.735em}
  .courses .mode[data-locked=true] svg{display:block;color:var(--sun)}
  .courses .mode[aria-pressed=true] svg{color:var(--ink)}
  #lockInfo{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.33em;text-align:center;background:linear-gradient(130deg,#0b293efa,#0c2e46df);box-shadow:inset 0 0 0 1px #ffffff3d;border-radius:1em}
  #lockInfo>svg{width:1.9em;height:1.9em;color:var(--sun);margin-bottom:.09em}
  #lockInfo span{font-size:.96em;font-weight:720}
  #lockInfo strong{font-weight:950;color:var(--sun);font-style:italic;letter-spacing:-.035em;font-size:2.24em;line-height:1.04}
+ #lockInfo[data-pair=true]{gap:.17em}
+ #lockInfo[data-pair=true]>svg{display:none}
+ #lockInfo[data-pair=true] strong{font-size:1.65em}
+ #lockInfo #alsoCourse{margin-top:.38em}
+ #lockInfo[data-pair=true] #needPrize{margin-top:.42em;font-size:.83em;color:var(--ice)}
  #lockBadge{display:flex;align-items:center;justify-content:center;gap:.39em;color:var(--sun);font-weight:840;font-size:.82em}
  #lockHint,#hints{height:1.55em}
  #pick[data-locked=true] #hints{visibility:hidden}
@@ -262,7 +267,7 @@ kbd{font:inherit;border:1px solid #fff8;border-radius:.345em;background:#102c3b7
   <text x="330" y="130" textLength="99" lengthAdjust="spacingAndGlyphs" font-size="79" fill="#ffdc53">BO</text>
  </svg></h1></div>
  <div class="modes courses" role="group" aria-label="Choose course">
- <button class="mode" id="course0">Malaga Loop</button>
+ <button class="mode" id="course0"><svg aria-hidden="true"><use href="#lockico"/></svg>Malaga Loop</button>
  <button class="mode" id="course1" data-locked="true"><svg aria-hidden="true"><use href="#lockico"/></svg>La Jolla Shores</button>
  <button class="mode" id="course2" data-locked="true"><svg aria-hidden="true"><use href="#lockico"/></svg>The Cove</button></div>
  <div id="rideArea"><div id="rideSetup">
@@ -274,7 +279,9 @@ kbd{font:inherit;border:1px solid #fff8;border-radius:.345em;background:#102c3b7
  </div>
  <div id="lockInfo" role="status" aria-live="polite" aria-atomic="true" hidden>
   <svg aria-hidden="true"><use href="#lockico"/></svg>
-  <span id="needCourse"></span><strong id="needTime"></strong><span id="needPrize"></span>
+  <span id="needCourse"></span><strong id="needTime"></strong>
+  <span id="alsoCourse" hidden></span><strong id="alsoTime" hidden></strong>
+  <span id="needPrize"></span>
  </div></div>
  <div class="raceOptions">
   <div class="modes"><button id="normal" class="mode">Normal</button><button id="hard" class="mode">Hard</button></div>
@@ -351,7 +358,7 @@ kbd{font:inherit;border:1px solid #fff8;border-radius:.345em;background:#102c3b7
   <button id="closeSettings" class="primary" autofocus>Done</button>
  </div>
  <div id="confirmPage" hidden>
-  <p>This erases all bike and scooter records and locks La Jolla Shores and The Cove again on both Normal and Hard. You can’t undo this.</p>
+  <p>This erases all bike and scooter records. Only Malaga Loop on Normal will be open again. You can’t undo this.</p>
   <button id="cancelClear" class="primary">Keep my times</button>
   <button id="confirmClear" class="secondary danger">Clear times and lock courses</button>
  </div>
@@ -3775,13 +3782,12 @@ const clearCurb=(lane,side,ease=0)=>side>0?Math.min(lane,rightEdge-1+ease):Math.
 const laneSteps=gap=>gap<22?1:gap<31?2:3;
 const hardSpeed=1.26;
 const bikeGain=1.08,jumpHeight=1.08;
-// Each unlock is shared by both vehicles and riders, but only in its mode.
-// The Cove keeps its original vehicle-specific time trial.
+// Wins count for both riders and rides. The Cove keeps its per-ride time trial.
 const unlockTimes=[[120,53],[100,42]];
-function goalTime(){
- if(course<2)return unlockTimes[hard][course];
- const t=seaside[1][hard?'hardGoals':'goals'][0];
- return Math.round(t*(hard?1.15/hardSpeed:1)/(bike?bikeGain:1))
+function goalTime(c=course,h=hard,v=bike){
+ if(c<2)return unlockTimes[h][c];
+ const t=seaside[1][h?'hardGoals':'goals'][0];
+ return Math.round(t*(h?1.15/hardSpeed:1)/(v?bikeGain:1))
 }
 const nearestTurn=d=>course?Math.min(...seaside[course-1].turns.map(([a])=>Math.abs(d-a))):Math.min(Math.abs(d-STOP),Math.abs(d-TURN));
 const baseSpeed=(d,cycle=bike)=>1.17*(cycle?bikeGain:1)*(hard?hardSpeed:1)*mix(course===1?4.95:5.2,course===1?8.175:course===2?9.295:9.25,smooth((nearestTurn(d)-3)/17));
@@ -4449,20 +4455,64 @@ function recordHolder(){
  }
  return fastest
 }
-// Keep existing PBs for the ghost. The new challenge starts with just
-// Malaga and advances only on a qualifying finish of the current course.
+// The existing progress keys count consecutive qualifying finishes, beginning
+// with Malaga. Normal can now reach 3 because The Cove also gates its Hard ride.
 const progressKey=(h=hard)=>'unlocked.'+(h?'hard':'normal');
-// Keep the optional shortcut separate from both earned progress and records.
 const codeActive=()=>pref('coursePass')==='1';
-function unlocked(h=hard){
- if(codeActive())return 2;
- const level=Number(pref(progressKey(h),0));
- return level===1||level===2?level:0
+function wins(h){
+ const n=Number(pref(progressKey(h),0));
+ return Number.isInteger(n)&&n>=0&&n<=(h?2:3)?n:0
 }
-const isLocked=()=>course>unlocked();
-const modeName=()=>hard?'Hard':'Normal';
+function migrateCove(){
+ // Earlier releases saved the Cove time trial only as a PB. Check it once,
+ // before any new races, so playing with the code never grants earned wins.
+ if(pref('checkedCove'))return;
+ if(!codeActive()&&wins(0)===2&&[0,1].some(v=>{
+  const t=Number(pref(timeKey(v,2,0)));
+  return t>0&&t<=goalTime(2,0,v)
+ }))save(progressKey(0),3);
+ save('checkedCove',1)
+}
+// Each pair is [course, mode]. A Hard race also requires its own Normal win.
+function missing(c,h){
+ if(codeActive())return [];
+ const needs=[];
+ if(h&&wins(0)<=c)needs.push([c,0]);
+ if(c>0&&wins(h)<c)needs.push([c-1,h]);
+ return needs
+}
+function unlocked(h=hard){
+ for(let c=0;c<3;c++)if(missing(c,h).length)return c-1;
+ return 2
+}
+const isLocked=()=>missing(course,hard).length>0;
+const modeName=(h=hard)=>h?'Hard':'Normal';
+const raceName=(c,h)=>names[c]+' on '+modeName(h);
 const clockText=t=>fmt(t).slice(0,-3);
-const nextGoal=()=>course<2&&course===unlocked();
+const goalLabel=(c,h)=>c===2?clockText(goalTime(c,h))+' or faster':'under '+clockText(goalTime(c,h));
+const nextGoal=()=>!codeActive()&&!isLocked()&&course===wins(hard)&&!(hard&&course===2);
+function firstStep(c,h){
+ const [next]=missing(c,h);
+ return next?firstStep(...next):[c,h]
+}
+function nextRaces(){
+ const options=[];
+ if(course<2)options.push([course+1,hard]);
+ if(!hard)options.push([course,1]);
+ return options
+}
+function challengeText(){
+ const goal=clockText(goalTime());
+ if(!nextGoal())return course===2?'Goal '+fmt(goalTime()):'Goal '+goal+' · '+(codeActive()?'All courses open':'Beaten');
+ const opens=nextRaces().filter(([c,h])=>missing(c,h).length===1);
+ const target=course===2?goal+' or faster':'Under '+goal;
+ if(opens.length===2)return target+' opens '+(course?'The Cove + Shores Hard':'Shores + Malaga Hard');
+ if(opens.length===1){
+  const [c,h]=opens[0];
+  return target+' unlocks '+names[c]+(h?' Hard':'')
+ }
+ return target+' counts toward '+names[hard?course+1:course]+' Hard'
+}
 function showProgress(){
  const level=unlocked(),locked=course>level;
  for(let i=0;i<3;i++){
@@ -4475,16 +4525,29 @@ function showProgress(){
  for(const id of ['raceBest','times','go'])show(id,!locked);
  for(const id of ['lockInfo','lockBadge','chooseRequired','lockHint'])show(id,locked);
  if(locked){
-  const prev=course-1;
-  label('needCourse','Finish '+names[prev]+' on '+modeName());
-  label('needTime','under '+clockText(unlockTimes[hard][prev]));
-  label('needPrize','to unlock '+names[course]+'.');
-  label('lockHint',prev>level?'Unlock La Jolla Shores first.':'High fives take 2 seconds off your time.');
-  label('requiredName','Choose '+names[level]);
+  const [[c,h],other]=missing(course,hard),[step,mode]=firstStep(course,hard);
+  $('lockInfo').setAttribute('data-pair',String(!!other));
+  label('needCourse','Finish '+raceName(c,h)+(c===2?(bike?' · Bike':' · Scooter'):''));
+  label('needTime',goalLabel(c,h));
+  show('alsoCourse',!!other);show('alsoTime',!!other);
+  if(other){
+   label('alsoCourse','and '+raceName(...other));
+   label('alsoTime',goalLabel(...other))
+  }
+  label('needPrize','to unlock '+raceName(course,hard)+'.');
+  label('lockHint',step!==c?'Start with '+raceName(step,mode)+'.':
+   c===2?'Cove Normal goals · Scooter '+clockText(goalTime(2,0,0))+' · Bike '+clockText(goalTime(2,0,1)):
+   other?'You can beat these times in either order.':'High fives take 2 seconds off your time.');
+  label('requiredName','Play '+names[step]+' · '+modeName(mode));
  }else{
-  label('target',nextGoal()?'Under '+clockText(goalTime())+' unlocks '+names[course+1]:course===2?'Goal '+fmt(goalTime()):names[course+1]+' unlocked');
+  label('target',challengeText());
   bestControls()
  }
+}
+function pickRace(c,h){
+ state='home';pendingAction=null;hard=h;
+ if(c===course)homeScreen();else selectCourse(c);
+ $('go').focus({preventScroll:true})
 }
 function codeControls(){
  const active=codeActive();
@@ -4535,7 +4598,7 @@ function resetTimes(){
   }
  }
  $('settings').close();
- if(course!==0)selectCourse(0);else showProgress();
+ pickRace(0,0);
  label('personal','Best times cleared');
  $('course0').focus({preventScroll:true})
 }
@@ -4548,7 +4611,7 @@ function bestControls(){
 }
 function clockGoal(){
  const own=record();
- label('best',nextGoal()?'Under '+clockText(goalTime()):R.showRival&&R.rival?'Best '+fmt(R.rival.time):own&&own<=goalTime()?'Best '+fmt(own):'Goal '+fmt(goalTime()))
+ label('best',nextGoal()?(course===2?'Goal ':'Under ')+clockText(goalTime()):R.showRival&&R.rival?'Best '+fmt(R.rival.time):own&&own<=goalTime()?'Best '+fmt(own):'Goal '+fmt(goalTime()))
 }
 function toggleRival(){
  raceBest=!raceBest;save('raceBest',raceBest?'1':'0');bestControls();
@@ -4697,7 +4760,7 @@ function sync(){
  show('home',home);show('veil',home);show('hud',running);show('panel',state==='pause'||state==='finish');show('scenery',state==='map');show('breakdown',state==='finish');
  show('pauseRival',state==='pause'&&!!R?.rival);
  show('settingsButton',home);
- show('advance',state==='finish'&&!!R?.justUnlocked);
+ show('advance',state==='finish'&&!!R?.nextRace);
  show('finishGoal',state==='finish'&&!!R?.goalText);
  show('pause',running);show('cam',running);show('tools',home||running);
  $('boost').style.opacity=0;
@@ -4757,12 +4820,22 @@ function finishRace(){
  const goal=goalTime(),win=course<2?time<goal:time<=goal;
  if(nextGoal()){
   if(win){
-   R.justUnlocked=course+1;
-   save(progressKey(),R.justUnlocked);
-   R.goalText=names[R.justUnlocked]+' unlocked on '+modeName()+'!';
-   label('advanceName','Go to '+names[R.justUnlocked])
+   save(progressKey(),course+1);
+   const choices=nextRaces(),opened=choices.filter(pair=>!missing(...pair).length);
+   if(opened.length){
+    R.goalText='Unlocked '+opened.map(pair=>raceName(...pair)).join(' and ')+'!';
+    R.nextRace=opened[0]
+   }else{
+    // This was the first half of a two-win gate. Offer the missing ride.
+    const [target]=choices;
+    R.nextRace=firstStep(...target);
+    const [other]=missing(...target);
+    R.goalText='Goal beaten! You also need '+raceName(...other)+' to unlock '+raceName(...target)+'.'
+   }
+   const [c,h]=R.nextRace;
+   label('advanceName','Play '+names[c]+' · '+modeName(h))
   }else{
-   R.goalText='Finish under '+clockText(goal)+' to unlock '+names[course+1]+' on '+modeName()+'.'
+   R.goalText='Finish '+goalLabel(course,hard)+' to earn this win.'
   }
  }
  label('finishGoal',R.goalText||'');
@@ -4770,17 +4843,14 @@ function finishRace(){
  label('result',outcome+(R.goalText||course<2?'':win?'Goal beaten! ':'Goal '+fmt(goalTime())+' · ')+(old&&pb&&!outcome?'New best! ':old&&pb&&versus&&time>versus.time?'Vehicle best! ':'')+(who?'Bodhi':'Brooks')+' · '+(bike?'Bike':'Scooter')+' · '+(hard?'Hard':'Normal')+' · '+R.bonus+' boost'+(R.bonus===1?'':'s')+' · '+(R.hits?R.hits+' bump'+(R.hits===1?'':'s'):'Clean run!'));
  label('bestLabel',bike?'Bike best':'Scooter best');
  label('rideTime',fmt(R.sec));label('handTime',R.fives?'−'+R.fives*2+' s':'0 s');label('bestTime',fmt(pb?time:old));
- label('retry','Race again');show('resume',false);sync();$(R.justUnlocked?'advance':'retry').focus({preventScroll:true})
+ label('retry','Race again');show('resume',false);sync();$(R.nextRace?'advance':'retry').focus({preventScroll:true})
 }
 function bind(){
  const clicks={raceBest:toggleRival,pauseRival:toggleRival,course0:()=>selectCourse(0),course1:()=>selectCourse(1),course2:()=>selectCourse(2),viewPref:toggleCam,scout:()=>inspectStop(),fly:toggleFlight,prev:()=>inspectStop(-1),next:()=>inspectStop(1),done:endTour,normal:()=>choose('mode',0),hard:()=>choose('mode',1),brooks:()=>choose('who',0),bodhi:()=>choose('who',1),scooterPick:()=>choose('bike',0),bikePick:()=>choose('bike',1),go:start,cam:toggleCam,audio:audioToggle,pause,resume,retry:start,exit:homeScreen,
  full:()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});else document.documentElement.requestFullscreen().catch(()=>{})}};
  Object.assign(clicks,{
-  chooseRequired:()=>{selectCourse(unlocked());$('go').focus({preventScroll:true})},
-  advance:()=>{
-   if(state!=='finish'||!R.justUnlocked)return;
-   const next=R.justUnlocked;state='home';selectCourse(next);$('go').focus({preventScroll:true})
-  },
+  chooseRequired:()=>{if(state==='home'&&isLocked())pickRace(...firstStep(course,hard))},
+  advance:()=>{if(state==='finish'&&R.nextRace)pickRace(...R.nextRace)},
   settingsButton:openSettings,closeSettings:()=>$('settings').close(),disableCode,
   clearTimes:()=>settingsPage(true),cancelClear:()=>settingsPage(),confirmClear:resetTimes
  });
@@ -4881,7 +4951,8 @@ function imageData(url){return new Promise((resolve,reject)=>{let a=new Image();
 function failure(msg){started=false;pendingAction=null;label('status',msg);show('loading',true)}
 async function boot(){
  loadingScene=true;
- hard=Number(pref('loopMode'))===1?1:0;who=Number(pref('rider'))===1?1:0;
+ migrateCove();
+ hard=Number(pref('loopMode'))===1&&unlocked(1)>=0?1:0;who=Number(pref('rider'))===1?1:0;
  const last=+pref('place',0);selectPath([1,2].includes(last)&&last<=unlocked()?last:0);
  bike=Number(pref('vehicle'))===1?1:0;cam=Number(pref('view'))===1?1:0;
  menuCourse();bind();soundbutton();homeScreen();showStreet();
@@ -4900,7 +4971,7 @@ boot().catch(e=>{console.error(e);failure('Unable to load the 3D scene. '+(e.mes
 </script><script>
 // Keep the downloadable game entirely offline. Only this website checks for releases.
 (() => {
-  const build = 'd803ff977a2e4016';
+  const build = '8f93c9412b349f51';
   const home = document.getElementById('home');
   const settings = document.getElementById('settings');
   let pending = '', busy = false, leaving = false;
