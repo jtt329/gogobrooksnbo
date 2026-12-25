@@ -210,7 +210,7 @@ kbd{font:inherit;border:1px solid #fff8;border-radius:.345em;background:#102c3b7
  #settings:not([open]){display:none}
  #settings::backdrop{background:#061d31ad;backdrop-filter:blur(4px)}
  #settings h2{font-size:1.5em}
- #scoresPage,#confirmPage{display:grid;gap:.85em}
+ #scoresPage,#confirmPage,#choicePage,#familyPage{display:grid;gap:.85em}
  #settings table{font-size:.79em;line-height:1.2;font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse}
  #settings td,#settings th{padding:.77em .12em;text-align:right;border-bottom:1px solid #ffffff22;white-space:nowrap}
  #settings th:first-child{text-align:left}
@@ -227,6 +227,29 @@ kbd{font:inherit;border:1px solid #fff8;border-radius:.345em;background:#102c3b7
  #settings .danger{font-weight:800;color:#ffd6c9;background:#582d30;border-color:#ff998599}
  #settings #confirmClear{background:#ffae94;color:#401e1e}
  #settings .primary{font-size:1em}
+ #settings button{touch-action:manipulation}
+ #settings .actions{display:grid;grid-template-columns:1fr 1fr;gap:.56em}
+ #settings .actions button,#familyPage button{min-height:40px;height:auto;padding:.58em .44em;letter-spacing:0}
+ #settings .actions .primary{margin:0;font-size:.94em}
+ #settings .choices td,#settings .choices th{text-align:center;padding:.28em .16em}
+ #settings .choices th:first-child{text-align:left}
+ #settings .choices td{width:25%}
+ .choices button{background:#071e2f;color:#e1eaf2;min-height:42px;width:100%;border:1px solid #ffffff55;border-radius:.66em;font-size:.94em;font-weight:800}
+ .choices button[aria-pressed=true]{color:#072735;background:var(--ice);border-color:var(--ice)}
+ .choices button[disabled]{background:none;color:#a2bbbF;border:1px dashed #ffffff32;cursor:default}
+ #familyButton{min-height:40px;background:#103e4f;border-color:#5cffdf66;color:var(--ice);letter-spacing:0}
+ #settings #familyNote{font-size:.85em;color:#e5f2f8}
+ #familyStatus{color:var(--ice);font-size:.82em;font-weight:750;line-height:1.45}
+ #settings #familyTable td{padding:.6em .13em}
+ #familyPage input{width:100%;font-size:16px;user-select:text;-webkit-user-select:text;background:#061f32;border:1px solid var(--ice);border-radius:.5em;padding:.6em;color:white}
+ #settings #syncError{color:#ffdb93;font-size:.86em;font-weight:700}
+ #familyPage button:disabled{opacity:.65}
+ #settings{grid-template-columns:minmax(0,1fr)}
+ #familyPage,#choicePage,#scoresPage{min-width:0;grid-template-columns:minmax(0,1fr)}
+ #settings .actions button{min-height:44px}
+ @media(max-height:535px){#settings{font-size:15px;width:min(25em,94vw)}#settings .choices button{min-height:38px}}
+ @media(max-width:370px){#settings{padding:1em;font-size:15px;width:95vw}}
+
  @media(max-aspect-ratio:94/100){#pick{--space:.65em}}
  @media(max-height:535px) and (min-aspect-ratio:95/100){
   #pick{--space:.42em}
@@ -234,7 +257,7 @@ kbd{font:inherit;border:1px solid #fff8;border-radius:.345em;background:#102c3b7
   .courses .mode[data-locked=true]{font-size:.80em}
   #mast .eyebrow{margin-bottom:.49em}
   #settings{font-size:min(3.4vh,15px);gap:.42em;padding:1em 1.5em}
-  #scoresPage,#confirmPage{gap:.51em}
+  #scoresPage,#confirmPage,#choicePage,#familyPage{gap:.51em}
  }
  @media(max-width:800px) and (min-width:681px) and (max-aspect-ratio:94/100){#mast .logo{width:58vw}}
  @media(max-width:430px){#mast .logo{width:56vw}#tools{gap:6px}.disk{width:37px;height:37px}}
@@ -352,17 +375,50 @@ kbd{font:inherit;border:1px solid #fff8;border-radius:.345em;background:#102c3b7
     <tr><th scope="row">DD Ranch</th><td id="pb30"></td><td id="pb31"></td></tr>
    </tbody>
   </table>
+  <button class="secondary" id="familyButton" hidden>Family saves</button>
   <form id="codeForm" autocomplete="off">
    <input id="courseCode" type="text" aria-label="Course code" aria-errormessage="codeError" placeholder="Course code" maxlength="24" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go">
    <button class="secondary" type="submit">Apply</button>
   </form>
   <p id="codeError" role="alert" hidden>That code didn’t work. Try again.</p>
-  <div id="codeEnabled" hidden><span role="status">All courses unlocked</span><button class="secondary" id="disableCode">Turn off</button></div>
+  <div id="codeEnabled" hidden><span id="codeStatus" role="status"></span><button class="secondary" id="disableCode">Turn off</button></div>
   <button id="clearTimes" class="secondary danger">Clear best times</button>
   <button id="closeSettings" class="primary" autofocus>Done</button>
  </div>
+ <div id="choicePage" hidden>
+  <p>Tap a ride to open or lock it. Earned rides stay open.</p>
+  <table id="pickTable" class="choices"><thead><tr><th scope="col">Course</th><th scope="col">Normal</th><th scope="col">Hard</th></tr></thead><tbody>
+   <tr><th scope="row">Malaga Loop</th><td><button id="pick00"></button></td><td><button id="pick01"></button></td></tr>
+   <tr><th scope="row">La Jolla Shores</th><td><button id="pick10"></button></td><td><button id="pick11"></button></td></tr>
+   <tr><th scope="row">The Cove</th><td><button id="pick20"></button></td><td><button id="pick21"></button></td></tr>
+   <tr><th scope="row">DD Ranch</th><td><button id="pick30"></button></td><td><button id="pick31"></button></td></tr>
+  </tbody></table>
+  <div class="actions"><button id="selectAll" class="secondary">Open all</button><button id="selectNone" class="secondary">Earned only</button></div>
+  <div class="actions"><button id="cancelChoices" class="secondary">Cancel</button><button id="saveChoices" class="primary">Save choices</button></div>
+ </div>
+ <div id="familyPage" hidden>
+  <p id="familyNote"></p>
+  <table id="familyTable" class=""><thead><tr><th scope="col">Course</th><th scope="col">Normal</th><th scope="col">Hard</th></tr></thead><tbody>
+   <tr><th scope="row">Malaga Loop</th><td id="family00"></td><td id="family01"></td></tr>
+   <tr><th scope="row">La Jolla Shores</th><td id="family10"></td><td id="family11"></td></tr>
+   <tr><th scope="row">The Cove</th><td id="family20"></td><td id="family21"></td></tr>
+   <tr><th scope="row">DD Ranch</th><td id="family30"></td><td id="family31"></td></tr>
+  </tbody></table>
+  <div id="familyStatus" role="status"></div>
+  <button id="familyCreate" class="primary">Create family saves</button>
+  <button id="familyJoin" class="primary">Link this device</button>
+  <button id="familyFresh" class="secondary">Link without importing</button>
+  <button id="familyWatch" class="primary">View player progress</button>
+  <button id="familyPlayer" class="secondary">Copy player link</button>
+  <button id="familyParent" class="secondary">Copy my link</button>
+  <input id="familyLink" aria-label="Private device link" readonly hidden>
+  <button id="familyRetry" class="secondary">Sync now</button>
+  <button id="familyLeave" class="secondary">Unlink this device</button>
+  <button id="familyBack" class="secondary">Back</button>
+ </div>
+ <p id="syncError" role="alert" hidden></p>
  <div id="confirmPage" hidden>
-  <p>This erases all bike and scooter records. Only Malaga Loop on Normal will be open again. You can’t undo this.</p>
+  <p id="clearMessage">This erases all bike and scooter records. Only Malaga Loop on Normal will be open again. You can’t undo this.</p>
   <button id="cancelClear" class="primary">Keep my times</button>
   <button id="confirmClear" class="secondary danger">Clear times and lock courses</button>
  </div>
@@ -4480,7 +4536,7 @@ function ddGround(){
     if(d<1757)ddSurface(d,d+1,s*.894,s*.925,0xe4e2d9,0,.014);
     if(d%7===0)place(fromStation(d),s*.054,.015,()=>box(0,0,0,.088,.02,.115,0xffbc2b),true);
    }
-   if(d>=1834||(s<0&&d>=1758&&d<=1770))continue;
+   if(d>=1834||(s>0&&d>=1822)||(s<0&&d>=1758&&d<=1770))continue;
    const ext=d>=1756;
    const edges=ext?[0,1,4,7]:[0,.58,1.07,2.34,3.86,5.8,9,14,23,38,65,99];
    for(let j=1;j<edges.length;j++){
@@ -4753,6 +4809,96 @@ function ranchHouse(){
  }
  tree(11.53,0,-6.5,7.89,3);tree(-18.45,0,-6.5,13.48);flush()
 }
+// The right-hand pasture sits above the drive. Past the split the older
+// asphalt lane continues uphill while the course curves left to the pillars.
+const upperLane=d=>d<=1818?pt(fromStation(d)):vadd(pt(fromStation(1818)),axes(fromStation(1816))[2],1818-d);
+function upperGrade(a){
+ return .038*a+.009*Math.max(0,a-8)**2-.009*Math.max(0,a-15)**2
+}
+function pasturePoint(d,x){
+ const dir=axes(fromStation(Math.min(d,1816)))[0],base=upperLane(d);
+ const h=d<=1818?base[1]:pt(fromStation(1818))[1]+upperGrade(d-1818);
+ const lip=h+bankY(Math.min(d,1818),1,1.39)-.038;
+ const crown=4.32+.54*sin(x*.38+d*.14)+.42*sin(d*.32);
+ const roof=smooth((x-5.6)/13),yard=smooth((x-13)/5)*ddBand(d,1810,1840,5);
+ const q=vadd(base,dir,x);
+ q[1]=mix(mix(lip,crown,roof),4.43,yard)-5*smooth((x-29)/11)-7*smooth((1793-d)/17);
+ return q
+}
+function upperPasture(){
+ const old=seed;seed=754883;
+ const strips=[4.14,4.62,5.8,7.4,9,11.5,14,17,20,24,28,33,39];
+ for(let d=1776;d<1855;d++){
+  for(let i=1;i<strips.length;i++){
+   const a=strips[i-1],b=strips[i];
+   const l=pasturePoint(d,a),r=pasturePoint(d,b),p=pasturePoint(d+1,a),q=pasturePoint(d+1,b);
+   face(l,r,q,p,tint(0x739343,.9+.05*sin(.28*d+.67*a)+.05*cos(.09*d-.16*a)),2,1,1,unit(cross(sub(r,l),sub(p,l))))
+  }
+ }
+ // Join the outside edge of the bend. The narrower upper branch shares
+ // that exact edge, then climbs over the ridge without steps or gaps.
+ const join=fromStation(1818),axis=axes(join)[0],back=cross(axis,Y),origin=pt(join);
+ const roadPoint=(u,x,y)=>vadd(vadd([origin[0],origin[1]+y,origin[2]],axis,x),back,-u);
+ let last=null;
+ for(let i=4;i<56;i++){
+  const station=join+i,edge=at(station,width(station),-.05);
+  const vec=sub(edge,origin),u=i<=16?-dot(vec,back):16.68+i-16;
+  const left=i<=16?dot(vec,axis):-5.4,grade=upperGrade(u)-.052;
+  const y=i<=16?vec[1]:mix(.75-.08*(i-16),grade,smooth((i-17)/14)),edgeX=Math.max(left, -1.4),right=3.46+.38*smooth((u-6)/10);
+  const row=[roadPoint(u,left,y),roadPoint(u,edgeX,mix(y,grade,smooth((u-12)/5))),roadPoint(u,right,grade),roadPoint(u,4.68,grade-.08)];
+  if(last)for(let j=0;j<3;j++){
+   if(!j&&edgeX===left)continue;
+   const k=j===1?1:2,shade=j===1?0x79777b:j===0?0x777e47:0x879449;
+   const a=last[j],b=last[j+1],c=row[j+1],q=row[j];
+   face(a,b,c,q,shade,k,1,1,Y);
+   if(!j&&i>16){
+    const far=(v,f)=>vadd(vadd(v,axis,-f),Y,-.39*f);
+    const width=Math.min(10,(i-16)*1.1);
+    face(a,q,far(q,width),far(a,Math.max(0,width-1.1)),0x727a45,2)
+   }
+  }
+  last=row
+ }
+ for(let i=0;i<14;i++){
+  let x=i*3.36-19;
+  let root=roadPoint(41+i%4,x,upperGrade(40)-3);
+  group(root,0,()=>ball(0,0,0,5,3.48+rand(0,1.45),5.91,0x707b46,9,5,2));
+  group(roadPoint(39+i%3,x,upperGrade(40)-1.9),0,()=>planted(0,0,0,4.44+rand(0,6),rand(6,12),pick([16,17,31]),3))
+ }
+ flush();
+ // Foundation and porch on a level terrace, facing down the slope.
+ frame(pasturePoint(1825,20.6),mul(axes(fromStation(1816))[2],1),Y,mul(axes(fromStation(1816))[0],-1),()=>{
+  const wall=0xcea77e,trim=0xffefd6;
+  box(0,1.12,0,15.2,4.54,8.5,wall,9);
+  box(0,-.29,4.98,15.76,.8,2.13,0x9e8166,3);
+  for(let sign of [-1,1])group([0,5.06,0],sign===1?0:PI,()=>pitch(O,.31,()=>{
+   box(0,0,3.22,16.48,.204,6.55,0x8a5440,8);
+   box(0,-.18,6.51,16.54,.243,.147,trim,9)
+  }));
+  for(let side of [-1,1])face(pos(side*7.59,3.31,-4.24),pos(side*7.59,5,0),pos(side*7.59,3.31,4.24),null,wall,9);
+  for(let x of [-7.33,-4.42,-1.45,1.45,4.42,7.33]){
+   box(x,1.53,5.69,.17,3.1,.166,trim);
+   box(x,.363,5.69,.362,.71,.368,0x90644d,3)
+  }
+  for(let x of [-5.84,-2.94,2.94,5.84]){
+   box(x,1.74,4.26,1.99,1.76,.139,trim);
+   for(let j of [-1,1])panel(x+.458*j,1.75,4.34,.853,1.51,0x536270,10)
+  }
+  box(0,1.27,4.34,1.49,2.51,.174,0x614633,9);panel(0,1.87,4.44,.92,.82,0xdfb875,10);
+  box(5.5,4.7,-1,.93,2.26,1.19,wall,3);box(5.5,5.87,-1,1.13,.19,1.4,0x593b33)
+ });
+ for(let d of [1796,1801,1812,1837,1840,1844]){
+  const a=pasturePoint(d,rand(12,18));
+  group(a,0,()=>tree(0,-.32,0,rand(7,11),d%2?3:1))
+ }
+ for(let i=0;i<135;i++){
+  const d=rand(1790,1849),x=rand(6,16);
+  if(x<8&&d>1797&&d<1823)continue;
+  const h=rand(.32,1.41);
+  group(pasturePoint(d,x),0,()=>planted(0,-.17,0,h,1.65*h,19,2,pick([0xb9c693,0x8c9e6f,0xe4d8a5])))
+ }
+ flush();seed=old
+}
 function ranchEntry(){
  // The centre line continues downhill as the playable lane peels right.
  place(fromStation(1758),0,-.077,()=>{
@@ -4768,9 +4914,17 @@ function ranchEntry(){
    })
   }
  });
- railFence(1775,1819,1,1.393,3);
- for(let [d,h] of [[1784,10.42],[1796,9.7],[1800,10.87],[1806,10.15],[1817,9.72]])verge(d,1,3.95,()=>tree(0,0,0,h,3));
- for(let s of [-1,1])for(let d=1779;d<1818;d+=1.64)verge(d,s,2.03,()=>planted(0,-.19,0,rand(.59,1.1),2.368,19,2));
+ upperPasture();
+ railFence(1775,1818.4,1,1.393,3);
+ // Keep the rails on the original lane as the player turns off.
+ for(let d=1818.4;d<1844;d+=3.08){
+  const p=pasturePoint(d,4.402);
+  group(p,0,()=>box(0,.694,0,.161,1.604,.161,0xf1eedf,9));
+  for(let y of [.38,.814,1.27])frame(vadd(p,Y,y),...axes(fromStation(1816)),()=>pitch([0,.5*(upperGrade(d+3.08-1818)-upperGrade(d-1818)),-1.54],Math.atan((upperGrade(d+3.08-1818)-upperGrade(d-1818))/3.08),()=>box(0,0,0,.079,.161,3.16,0xf1eedf,9)))
+ }
+ flush();
+ for(let [d,h] of [[1784,10.42],[1796,9.7],[1800,10.87],[1806,10.15],[1812,9.72]])verge(d,1,3.95,()=>tree(0,0,0,h,3));
+ for(let s of [-1,1])for(let d=1779;d<1818;d+=1.64)verge(d,s,s===1?.94:2.03,()=>planted(0,-.125,0,s===1?rand(.28,.57):rand(.59,1.1),s===1?1.42:2.368,19,2));
  verge(1794,-1,4.39,()=>{
   for(let x of [-1.51,1.51])for(let z of [-3.69,3.69])box(x,1.45,z,.132,3.297,.132,0x53453c);
   box(0,3.026,0,3.51,.134,7.84,0x5d5142,9);
@@ -4781,7 +4935,7 @@ function ranchEntry(){
   planted(s*.826,-.056,0,1.495,2.152,19);
   for(let j=0;j<5;j++)ball(.39*cos(1.25*j),1.529,.374*sin(1.25*j),.065,.067,.061,ddLights[j],6,4,14)
  });
- // A low, checkered stripe gives a clear view of the dogs and the porch.
+ // A low, checkered stripe gives a clear view of the porch.
  place(END,0,0,()=>{
   box(0,-3.64,-16.4,52,6.905,61,0x82844c,2);
   for(let s of [-1,1])for(let i=0;i<14;i++){
@@ -4913,14 +5067,16 @@ function ranchLife(d,t){
  }
  if(Math.abs(d-fromStation(1608))<86)verge(1608,-1,1.76,()=>ranchCow(t),-.872);
  if(Math.abs(d-fromStation(1164))<82)verge(1164,1,.93,()=>ranchChicken(t,true),1.67);
- if(d>END-79){
-  place(END,0,0,()=>{
-   for(let s of [-1,1]){
-    let z=-5.631+2.044*smooth((d-END+17)/17);
-    const x=s<0?-1.542:1.578;
-    ball(x,.013,z,.533,.019,.637,0x857866,9,4);
-    group([x,.065*Math.max(0,sin(t*9+s)),z],PI-s*.425,()=>dog(t+s,s===1?0x372e2b:0xe3ab65),s===1?1.39:1.21)
-   }
+ if(d>ranchFork-19&&d<ranchGate+21){
+  // Run alongside the rider on the pasture side of the rails. Even
+  // fully extended, the muzzle stays behind the posts.
+  const station=1805.25+15*smooth((d-fromStation(1791))/24);
+  const side=5.82+.075*sin(t*5),onGrass=pasturePoint(station,side);
+  const leap=.14*Math.max(0,sin(t*8))**2;
+  frame(onGrass,...axes(fromStation(station)),()=>{
+   ball(0,.043,0,.48,.037,.72,0x4e5837,9,4);
+   group([0,.14+leap,0],2.17-.73*smooth((d-fromStation(1807))/14),
+    ()=>dog(t,0x503832),1.73)
   })
  }
 }
@@ -4946,8 +5102,12 @@ function ranchSounds(r){
  if(!sound||!audio||!dogBuffer)return;
  quietDogs();
  const src=barking=audio.createBufferSource(),volume=audio.createGain();
- src.buffer=dogBuffer;volume.gain.value=[0,.32,.61,.82][step];
- src.connect(volume).connect(audio.destination);
+ src.buffer=dogBuffer;volume.gain.value=[0,.47,.65,.38][step];
+ // The dog stays on the right as the rider turns into the yard.
+ if(audio.createStereoPanner){
+  const pan=audio.createStereoPanner();pan.pan.value=[0,.46,.72,.54][step];
+  src.connect(volume).connect(pan).connect(audio.destination)
+ }else src.connect(volume).connect(audio.destination);
  src.onended=()=>{if(barking===src)barking=null};
  if(step===1)src.start(0,.52,.55);
  else if(step===2)src.start(0,.055,1.096);
@@ -4983,6 +5143,8 @@ function ranchHillside(){
   const x=ox+rand(-44,115),z=oz+rand(-95,23);
   if(nodes.some(([a,b,c])=>(a-x)**2+(c-z)**2<123))continue;
   if(x>ox+32&&x<ox+86&&z<oz-41)continue;
+  const rel=sub([x,0,z],pt(fromStation(1816))),off=dot(rel,axes(fromStation(1816))[0]),along=dot(rel,axes(fromStation(1816))[2]);
+  if(off>-5&&off<27&&along<31&&along>-44)continue;
   const h=rand(4.4,13.5);
   planted(x,height(x,z)-.48,z,h,1.27*h,pick([16,17,31]),3,0xded4b6)
  }
@@ -4990,13 +5152,15 @@ function ranchHillside(){
   const x=ox+rand(-11,96),z=oz+rand(-68,-18);
   if(nodes.some(([a,b,c])=>(a-x)**2+(c-z)**2<55))continue;
   if(x>ox+32&&x<ox+86&&z<oz-41)continue;
+  const rel=sub([x,0,z],pt(fromStation(1816))),off=dot(rel,axes(fromStation(1816))[0]),along=dot(rel,axes(fromStation(1816))[2]);
+  if(off>-5&&off<27&&along<31&&along>-44)continue;
   planted(x,height(x,z)-.04,z,rand(1.86,4.81),5.48,19,3)
  }
  flush()
 }
 function ddRoadside(){
  seed=2080040315;
- for(let [d,s] of [[944,1],[1147,1],[1312,1],[1791,-1],[1815,1],[1821,1]]){
+ for(let [d,s] of [[944,1],[1147,1],[1312,1],[1791,-1]]){
   verge(d,s,rand(4.2,6.15),()=>tree(0,-.38,0,rand(6.26,10.31),1))
  }
  flush()
@@ -5188,14 +5352,21 @@ function* arrange(id){
 
 const $=id=>document.getElementById(id),canvas=$('road');
 const storageFallback=new Map();
+// Profiles only scope race data. Device controls and the original local save
+// stay untouched. The offline build never installs a sync adapter.
+let family=null,profileScope='';
+function storageKey(k){
+ return 'dash3d.'+(/^(?:loop\.|shores\.|cove\.|ranch\.|checked|unlocked\.|coursePass|earnedCopy|cloud\.)/.test(k)?profileScope:'')+k
+}
 function pref(k,v=null){
- if(storageFallback.has(k))return storageFallback.get(k)??v;
- try{return localStorage.getItem('dash3d.'+k)??v}catch{return v}
+ k=storageKey(k);if(storageFallback.has(k))return storageFallback.get(k)??v;
+ try{return localStorage.getItem(k)??v}catch{return v}
 }
 function save(k,v){
+ k=storageKey(k);
  try{
-  if(v===null)localStorage.removeItem('dash3d.'+k);
-  else localStorage.setItem('dash3d.'+k,String(v));
+  if(v===null)localStorage.removeItem(k);
+  else localStorage.setItem(k,String(v));
   storageFallback.delete(k)
  }catch{storageFallback.set(k,v===null?null:String(v))}
 }
@@ -5238,7 +5409,47 @@ function recordHolder(c=course,h=hard){
 // The existing progress keys count consecutive qualifying finishes, beginning
 // with Malaga. The last Hard ride is a time trial.
 const progressKey=(h=hard)=>'unlocked.'+(h?'hard':'normal');
-const codeActive=()=>pref('coursePass')==='1';
+const slot=(c,h)=>1<<(2*c+Number(h)),allSlots=254;
+function codeMask(){
+ const code=pref('coursePass');
+ if(code==='1')return allSlots; // Original all-course code.
+ return /^pick:\d{1,3}$/.test(code)&&+code.slice(5)<=allSlots?(+code.slice(5)&allSlots):0
+}
+const codeActive=()=>!!codeMask();
+function setMask(mask){save('coursePass',mask===allSlots?'1':mask?'pick:'+mask:null)}
+function rememberWins(){
+ const counts=[wins(0),wins(1)];
+ save('earnedCopy',counts.some(Boolean)?JSON.stringify(counts):null)
+}
+function restoreWins(){
+ let a;
+ try{a=JSON.parse(pref('earnedCopy'))}catch{}
+ if(Array.isArray(a)&&a.length===2)for(let h of [0,1]){
+  if(Number.isInteger(a[h])&&a[h]>wins(h)&&a[h]<=4-h)save(progressKey(h),a[h])
+ }
+ migrateCove();migrateRanch();rememberWins()
+}
+const meetsGoal=(t,c,h,v)=>t>0&&(c<2?t<goalTime(c,h,v):t<=goalTime(c,h,v));
+// Check each vehicle independently because Cove goals differ. A record from
+// a code-only race can remain a PB without becoming evidence of an earned win.
+function recoverable(counts,read){
+ const result=counts.slice();
+ for(const h of [0,1]){
+  while(result[h]<(h?Math.min(result[0],3):4)){
+   const c=result[h];
+   if(![0,1].some(v=>meetsGoal(read(c,h,v),c,h,v)))break;
+   result[h]++
+  }
+ }
+ return result
+}
+function needsWins(c,h,n,w){
+ const needs=[];
+ if(h&&n<=c)needs.push([c,0]);
+ if(c>0&&w<c)needs.push([c-1,h]);
+ return needs
+}
+const earnedNeeds=(c,h)=>needsWins(c,h,wins(0),wins(h));
 function wins(h){
  const n=Number(pref(progressKey(h),0));
  return Number.isInteger(n)&&n>=0&&n<=(h?names.length-1:names.length)?n:0
@@ -5262,25 +5473,20 @@ function migrateRanch(){
  save('checkedRanch',1)
 }
 // Each pair is [course, mode]. A Hard race also requires its own Normal win.
-function missing(c,h){
- if(codeActive())return [];
- const needs=[];
- if(h&&wins(0)<=c)needs.push([c,0]);
- if(c>0&&wins(h)<c)needs.push([c-1,h]);
- return needs
-}
+const missing=(c,h)=>(codeMask()&slot(c,h))?[]:earnedNeeds(c,h);
+const isLocked=(c=course,h=hard)=>!!missing(c,h).length;
+// An arbitrary set of rides can be playable, even with gaps.
 function unlocked(h=hard){
- for(let c=0;c<names.length;c++)if(missing(c,h).length)return c-1;
- return names.length-1
+ for(let c=names.length-1;c>=0;c--)if(!isLocked(c,h))return c;
+ return -1
 }
-const isLocked=()=>missing(course,hard).length>0;
 const modeName=(h=hard)=>h?'Hard':'Normal';
 const raceName=(c,h)=>names[c]+' on '+modeName(h);
 const clockText=t=>fmt(t).slice(0,-3);
 const goalLabel=(c,h)=>c>=2?clockText(goalTime(c,h))+' or faster':'under '+clockText(goalTime(c,h));
-const nextGoal=()=>!codeActive()&&!isLocked()&&course===wins(hard)&&!(hard&&course===names.length-1);
+const nextGoal=()=>codeMask()!==allSlots&&!earnedNeeds(course,hard).length&&course===wins(hard)&&!(hard&&course===names.length-1);
 function firstStep(c,h){
- const [next]=missing(c,h);
+ const [next]=earnedNeeds(c,h);
  return next?firstStep(...next):[c,h]
 }
 function nextRaces(){
@@ -5291,8 +5497,11 @@ function nextRaces(){
 }
 function challengeText(){
  const goal=clockText(goalTime());
- if(!nextGoal())return course>=2?'Goal '+fmt(goalTime()):'Goal '+goal+' · '+(codeActive()?'All courses open':'Beaten');
- const opens=nextRaces().filter(([c,h])=>missing(c,h).length===1);
+ if(!nextGoal()){
+  const extra=earnedNeeds(course,hard).length?' · Open by code':codeMask()===allSlots?' · All courses open':course<2?' · Beaten':'';
+  return 'Goal '+(course>=2?fmt(goalTime()):goal)+extra
+ }
+ const opens=nextRaces().filter(([c,h])=>earnedNeeds(c,h).length===1);
  const target=course>=2?goal+' or faster':'Under '+goal;
  if(opens.length===2)return target+' opens '+(course===2?'DD Ranch + Cove Hard':course?'The Cove + Shores Hard':'Shores + Malaga Hard');
  if(opens.length===1){
@@ -5302,11 +5511,11 @@ function challengeText(){
  return target+' counts toward '+names[hard?course+1:course]+' Hard'
 }
 function showProgress(){
- const level=unlocked(),locked=course>level;
+ const locked=isLocked();
  for(let i=0;i<names.length;i++){
   const btn=$('course'+i);
-  btn.setAttribute('data-locked',String(i>level));
-  btn.setAttribute('aria-label',names[i]+(i>level?', locked on '+modeName():''))
+  btn.setAttribute('data-locked',String(isLocked(i,hard)));
+  btn.setAttribute('aria-label',names[i]+(isLocked(i,hard)?', locked on '+modeName():''))
  }
  $('pick').setAttribute('data-locked',String(locked));
  $('rideSetup').setAttribute('aria-hidden',String(locked));
@@ -5338,11 +5547,40 @@ function pickRace(c,h){
  $('go').focus({preventScroll:true})
 }
 function codeControls(){
- const active=codeActive();
+ const mask=codeMask();
  $('courseCode').value='';
  $('courseCode').setAttribute('aria-invalid','false');
- show('codeError',false);
- show('codeForm',!active);show('codeEnabled',active);
+ show('codeError',false);show('codeForm',true);show('codeEnabled',!!mask);
+ label('codeStatus',mask===allSlots?'All courses open':'Custom unlocks on');
+ $('courseCode').placeholder=mask?'Re-enter code to edit':'Course code'
+}
+function scores(){
+ for(let c=0;c<names.length;c++)for(let h=0;h<2;h++){
+  const best=recordHolder(c,h);
+  label('pb'+c+h,best?fmt(best.time):'—')
+ }
+}
+function settingsSection(id,title){
+ for(const p of ['scoresPage','confirmPage','choicePage','familyPage'])show(p,p===id);
+ show('syncError',false);label('settingsTitle',title);$('settings').scrollTop=0
+}
+function settingsPage(confirming=false){
+ settingsSection(confirming?'confirmPage':'scoresPage',confirming?'Clear best times?':'Settings');
+ if(!confirming){codeControls();scores();family?.status()}
+ else label('clearMessage','This erases all bike and scooter records '+(profileScope?'on every device linked to this profile':'in this browser')+'. Only Malaga Loop on Normal will be open again. You can’t undo this.');
+ if(!$('settings').open)$('settings').showModal();
+ $(confirming?'cancelClear':'closeSettings').focus({preventScroll:true})
+}
+let picks=0;
+function paintChoices(){
+ for(let c=0;c<names.length;c++)for(const h of [0,1]){
+  const id='pick'+c+h,el=$(id),earned=!earnedNeeds(c,h).length;
+  const on=earned||!!(picks&slot(c,h));
+  el.disabled=earned;
+  el.setAttribute('aria-pressed',String(on));
+  label(id,earned?(c||h?'Earned':'Start'):on?'Open':'Locked');
+  el.setAttribute('aria-label',raceName(c,h)+(earned?', already open':''))
+ }
 }
 function applyCode(e){
  e.preventDefault();
@@ -5352,33 +5590,28 @@ function applyCode(e){
   field.setAttribute('aria-invalid','true');show('codeError',true);
   field.focus();field.select();return
  }
- save('coursePass','1');
- showProgress();codeControls();$('closeSettings').focus({preventScroll:true})
+ codeControls();picks=codeMask();paintChoices();
+ settingsSection('choicePage','Choose unlocks');
+ $('saveChoices').focus({preventScroll:true})
 }
-function disableCode(){
- save('coursePass',null);
- showProgress();codeControls();$('closeSettings').focus({preventScroll:true})
+function commitChoices(mask){
+ if(!$('settings').open)return;
+ if(profileScope){family.edit(mask);return}
+ setMask(mask);showProgress();settingsPage()
 }
-function settingsPage(confirming=false){
- show('scoresPage',!confirming);show('confirmPage',confirming);
- label('settingsTitle',confirming?'Clear best times?':'Settings');
- if(!confirming){
-  codeControls();
-  for(let c=0;c<names.length;c++)for(let h=0;h<2;h++){
-   const best=recordHolder(c,h);
-   label('pb'+c+h,best?fmt(best.time):'—')
-  }
- }
- if(!$('settings').open)$('settings').showModal();
- $(confirming?'cancelClear':'closeSettings').focus({preventScroll:true})
-}
+function disableCode(){commitChoices(0)}
 function openSettings(){
  if(state!=='home')return;
  pendingAction=null;settingsPage()
 }
 function resetTimes(){
  if(!$('settings').open||$('confirmPage').hidden)return;
- save('coursePass',null);
+ if(profileScope){family.reset();return}
+ eraseProgress();
+ afterClear()
+}
+function eraseProgress(){
+ setMask(0);save('earnedCopy',null);
  for(let h=0;h<2;h++){
   save(progressKey(h),null);
   for(let c=0;c<names.length;c++)for(let v=0;v<2;v++){
@@ -5389,6 +5622,8 @@ function resetTimes(){
    }
   }
  }
+}
+function afterClear(){
  $('settings').close();
  pickRace(0,0);
  label('personal','Best times cleared');
@@ -5613,7 +5848,7 @@ function finishRace(){
  const newBest=!prior||cs<hundredths(prior.time);
  if(!old||cs<hundredths(old)){
   save(timeKey(),time);
-  save(timeKey()+'.holder',JSON.stringify({time,who,bike,setAt:Date.now()}))
+  save(timeKey()+'.holder',JSON.stringify({time,who,bike,setAt:Date.now(),assisted:!!earnedNeeds(course,hard).length||codeMask()===allSlots}))
  }
  const versus=R.showRival&&R.rival;
  let outcome='';
@@ -5622,11 +5857,11 @@ function finishRace(){
   outcome=!diff?'Tied the best! ':diff>0?'Beat the best by '+margin+'! ':margin+' behind the best. '
  }else if(prior&&newBest)outcome='New best! ';
  if(course!==3)[523,659,784,1047].forEach((k,i)=>cue(k,k,.413,.102,.119*i,'triangle'));
- const goal=goalTime(),win=course<2?time<goal:time<=goal;
+ const win=meetsGoal(time,course,hard,bike);
  if(nextGoal()){
   if(win){
-   save(progressKey(),course+1);
-   const choices=nextRaces(),opened=choices.filter(pair=>!missing(...pair).length);
+   save(progressKey(),course+1);rememberWins();
+   const choices=nextRaces(),opened=choices.filter(pair=>!earnedNeeds(...pair).length);
    if(opened.length){
     R.goalText='Unlocked '+opened.map(pair=>raceName(...pair)).join(' and ')+'!';
     if(course===2&&!hard&&opened.length===1)R.goalText+=' Beat La Jolla Shores on Hard for The Cove on Hard.';
@@ -5635,7 +5870,7 @@ function finishRace(){
     // This was the first half of a two-win gate. Offer the missing ride.
     const [target]=choices;
     R.nextRace=firstStep(...target);
-    const [other]=missing(...target);
+    const [other]=earnedNeeds(...target);
     R.goalText='Goal beaten! You also need '+raceName(...other)+' to unlock '+raceName(...target)+'.'
    }
    const [c,h]=R.nextRace;
@@ -5644,6 +5879,7 @@ function finishRace(){
    R.goalText='Finish '+goalLabel(course,hard)+' to earn this win.'
   }
  }
+ family?.finished();
  label('finishGoal',R.goalText||'');
  label('title',fmt(time));
  label('result',outcome+(R.goalText||course<2?'':win?'Goal beaten! ':'Goal '+fmt(goalTime())+' · ')+(who?'Bodhi':'Brooks')+' · '+(bike?'Bike':'Scooter')+' · '+(hard?'Hard':'Normal')+' · '+R.bonus+' boost'+(R.bonus===1?'':'s')+' · '+(R.hits?R.hits+' bump'+(R.hits===1?'':'s'):'Clean run!'));
@@ -5663,8 +5899,13 @@ function bind(){
   chooseRequired:()=>{if(state==='home'&&isLocked())pickRace(...firstStep(course,hard))},
   advance:()=>{if(state==='finish'&&R.nextRace)pickRace(...R.nextRace)},
   settingsButton:openSettings,closeSettings:()=>$('settings').close(),disableCode,
+  selectAll:()=>{picks=allSlots;paintChoices()},selectNone:()=>{picks=0;paintChoices()},
+  cancelChoices:()=>settingsPage(),saveChoices:()=>{if(!$('choicePage').hidden)commitChoices(picks)},
   clearTimes:()=>settingsPage(true),cancelClear:()=>settingsPage(),confirmClear:resetTimes
  });
+ for(let c=0;c<names.length;c++)for(let h of [0,1])clicks['pick'+c+h]=()=>{
+  if(!$('choicePage').hidden&&earnedNeeds(c,h).length){picks^=slot(c,h);paintChoices()}
+ };
  for(let k in clicks)$(k).onclick=clicks[k];
  $('codeForm').onsubmit=applyCode;
  $('courseCode').oninput=()=>{
@@ -5727,7 +5968,10 @@ function bind(){
  window.addEventListener('storage',e=>{
   if(state==='home'&&(!e.key||e.key.startsWith('dash3d.'))){
    if(!e.key||e.key==='dash3d.raceBest')raceBest=pref('raceBest')==='1';
-   if($('settings').open&&(!e.key||e.key==='dash3d.coursePass'))codeControls();
+   if($('settings').open&&(!$('scoresPage').hidden||!$('choicePage').hidden)){
+    if(!e.key||e.key===storageKey('coursePass'))settingsPage();
+    scores()
+   }
    showProgress()
   }
  });
@@ -5765,11 +6009,11 @@ function imageData(url){return new Promise((resolve,reject)=>{let a=new Image();
 function failure(msg){started=false;pendingAction=null;label('status',msg);show('loading',true)}
 async function boot(){
  loadingScene=true;
- migrateCove();migrateRanch();
+ restoreWins();
  hard=Number(pref('loopMode'))===1&&unlocked(1)>=0?1:0;who=Number(pref('rider'))===1?1:0;
- const last=+pref('place',0);selectPath([1,2,3].includes(last)&&last<=unlocked()?last:0);
+ const last=+pref('place',0);selectPath([0,1,2,3].includes(last)&&!isLocked(last,hard)?last:isLocked(0,hard)?unlocked():0);
  bike=Number(pref('vehicle'))===1?1:0;cam=Number(pref('view'))===1?1:0;
- menuCourse();bind();soundbutton();homeScreen();showStreet();
+ menuCourse();bind();soundbutton();homeScreen();showStreet();family?.start();
  // Decode textures while the browser paints the actual menu. Wait for
  // one paint before compiling the shaders and building the street.
  const paint=new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
@@ -5779,13 +6023,311 @@ async function boot(){
  if(!api){failure('This ride needs WebGL 2. Try Safari, or turn on graphics acceleration in Chrome’s System settings and relaunch Chrome.');return}
  world();initGL(api,atlas,sky,mobile,beach);sceneReady()
 }
+// Installed only in the hosted edition. Device preferences never leave the browser.
+family=(()=>{
+ const endpoint='https://gogo-ride-sync.jttyler1010.chatgpt.site/v1';
+ const ids=['Create','Join','Fresh','Watch','Player','Parent','Retry','Leave'];
+ const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+ const validKey=k=>typeof k==='string'&&/^[a-f0-9]{32}$/.test(k);
+ const randomKey=()=>hex(crypto.getRandomValues(new Uint8Array(16)));
+ const scope=id=>'profile.'+id.slice(0,16)+'.';
+ const linkKey='linkedRide';
+ let current,invite,cutoff=0,busy=false,watch=false,dirty=0,again=false,viewRev=-1;
+ let message='Connecting…',checking=false,leaving=false;
+ const safeCut=t=>Number.isSafeInteger(+t)&&+t>0&&+t<=Date.now()?+t:0;
+ function getLink(){
+  let link;
+  try{link=JSON.parse(pref(linkKey))}catch{}
+  if(validKey(link?.key)&&(!link.child||validKey(link.child)))return link;
+  return null
+ }
+ current=getLink();
+ if(current){profileScope=scope(current.key);cutoff=safeCut(current.before)}
+ const version=()=>({rev:+pref('cloud.rev',0),generation:+pref('cloud.generation',0)});
+ const onFamily=()=>$('settings').open&&!$('familyPage').hidden;
+ const canSave=()=>{
+  try{const k='dash3d.storageTest';localStorage.setItem(k,'yes');localStorage.removeItem(k);return true}catch{return false}
+ };
+ function setStatus(s){
+  message=s;
+  if(onFamily()&&!watch&&!leaving&&!invite){
+   label('familyStatus',s);
+   if(current&&!current.child)display({...snapshot(),mask:codeMask()})
+  }
+  status()
+ }
+ function status(){
+  label('familyButton',current?(current.child?'My profile':'Player profile')+' · '+message:'Family saves')
+ }
+ function error(msg=''){
+  label('syncError',msg);show('syncError',!!msg)
+ }
+ function showButtons(options){
+  for(let key of ids)show('family'+key,options.includes(key));
+  $('familyLink').value='';show('familyLink',false)
+ }
+ const offline='No connection. Your progress is safe on this device. Try again when online.';
+ async function request(link,op,params={}){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
+  try{
+   const reply=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},credentials:'omit',cache:'no-store',
+    referrerPolicy:'no-referrer',signal:controller.signal,keepalive:op==='merge',
+    body:JSON.stringify({key:link.key,op,...params})});
+   if(reply.status===403)throw Error('link');
+   const row=await reply.json();
+   if(reply.status===409&&row.data)return {...row,conflict:true};
+   if(!reply.ok||!row.data?.wins||!row.data.pbs||row.role!==(op!=='view'&&link.child?'parent':'player'))throw Error('sync');
+   return row
+  }finally{clearTimeout(timer)}
+ }
+ // Index by course, difficulty and vehicle. Preserve the rider of each PB.
+ function snapshot(before=0,recover=false,existing=null){
+  const pbs={},times={},counts=[wins(0),wins(1)];
+  if(before)counts[0]=Math.min(counts[0],3);
+  if(existing){
+   for(const h of [0,1])counts[h]=Math.max(counts[h],existing.wins[h]);
+   // A second device may hold a missing prerequisite. Only use archived
+   // results as additional evidence, never new code-only rides on the server.
+   if(before)for(const [i,[cs,,stamp]] of Object.entries(existing.pbs)){
+    if(i<12&&stamp<=before)times[i]=cs/100
+   }
+  }
+  for(let i=0;i<16;i++){
+   const c=i>>2,h=(i>>1)&1,v=i&1,t=record(v,c,h);
+   if(!t||!hundredths(t)||hundredths(t)>8640000||before&&c===3)continue;
+   let held;
+   try{held=JSON.parse(pref(timeKey(v,c,h)+'.holder'))}catch{}
+   const match=held?.time===t&&held.bike===v,stamp=match&&Number.isSafeInteger(held.setAt)&&held.setAt>0?held.setAt:0;
+   if(before&&stamp>before)continue;
+   pbs[i]=[hundredths(t),match&&[0,1].includes(held.who)?held.who:-1,stamp];
+   if(!match||!held.assisted)times[i]=Math.min(times[i]||Infinity,hundredths(t)/100)
+  }
+  return {wins:recover?recoverable(counts,(c,h,v)=>times[4*c+2*h+v]):counts,pbs}
+ }
+ function display(data){
+  const [n,h]=data.wins;
+  for(let c=0;c<4;c++)for(const mode of [0,1]){
+   const i=4*c+2*mode,open=!needsWins(c,mode,n,mode?h:n).length||!!(data.mask&slot(c,mode));
+   const best=Math.min(data.pbs[i]?.[0]||Infinity,data.pbs[i+1]?.[0]||Infinity);
+   const id='family'+c+mode;
+   label(id,Number.isFinite(best)?fmt(best/100)+(open?'':' 🔒'):open?'Open':'Locked');
+   $(id).style.color=open?'var(--ice)':'#b7c9cf'
+  }
+ }
+ function updateMenu(){
+  if(state!=='home')return;
+  showProgress();
+  if($('settings').open&&!$('scoresPage').hidden){scores();codeControlsIfChanged()}
+ }
+ function codeControlsIfChanged(){
+  if($('courseCode').value)return;
+  codeControls()
+ }
+ // Old or offline clients can't undo a reset. Union equal-generation progress
+ // so a late response cannot erase a PB set while the request was in flight.
+ function install(row,fresh=false){
+  const last=version();
+  if(!fresh&&row.rev<last.rev)return;
+  if(fresh||row.generation!==last.generation)eraseProgress();
+  const {wins:counts,mask,pbs}=row.data;
+  for(let h of [0,1])if(counts[h]>wins(h))save(progressKey(h),counts[h]);
+  for(const [i,[cs,rider,stamp]] of Object.entries(pbs)){
+   const c=i>>2,h=(i>>1)&1,v=i&1,key=timeKey(v,c,h),local=hundredths(record(v,c,h));
+   if(local&&local<cs)continue;
+   save(key,cs/100);
+   save(key+'.holder',JSON.stringify({time:cs/100,who:rider,bike:v,setAt:stamp}))
+  }
+  rememberWins();setMask(mask);save('checkedCove',1);save('checkedRanch',1);
+  save('cloud.generation',row.generation);save('cloud.rev',row.rev);
+  updateMenu()
+ }
+ function stillLinked(key){
+  return key&&key===current?.key&&key===getLink()?.key
+ }
+ async function syncNow(){
+  if(!current||!stillLinked(current.key))return;
+  if(busy){again=true;return}
+  const link=current,stamp=dirty,base=version();
+  busy=true;
+  try{
+   const row=await request(link,'merge',{...base,data:snapshot()});
+   if(!stillLinked(link.key))return;
+   install(row);
+   if(stamp===dirty)save('cloud.pending',null);
+   setStatus('Synced')
+  }catch{if(stillLinked(link.key))setStatus('Offline')}
+  finally{
+   busy=false;
+   if(again){again=false;syncNow()}
+  }
+ }
+ function finished(){
+  if(!current)return;
+  dirty++;save('cloud.pending',1);setStatus('Saving…');syncNow()
+ }
+ function familyMenu(){
+  watch=leaving=false;error();settingsSection('familyPage',!current?'Family saves':current.child?'My profile':'Player profile');
+  show('familyTable',false);
+  label('familyBack','Back');
+  if(invite){
+   const player=!invite.child,canImport=player&&!current&&!pref('joined.'+invite.key.slice(0,16));
+   label('settingsTitle',player?'Link player profile':'Link my profile');
+   label('familyNote',current?'Switch profiles on this browser? The two saves will stay separate.':
+    canImport?'Bring this browser’s earned rides and best times into the player profile. Code unlocks stay separate.':
+    'Use the shared save on this device. Your local records will stay separate.');
+   label('familyStatus',canImport&&invite.before?'Recovery through '+new Date(invite.before).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'. DD Ranch times excluded.':canImport?'Saved here on this browser':'');
+   if(canImport){
+    const original=snapshot(invite.before,true);
+    show('familyTable',true);display(original);
+    if(!Object.keys(original.pbs).length&&!original.wins.some(Boolean)){
+     label('familyStatus','No earlier rides found in this browser. Linking still brings in progress from other devices.')
+    }
+   }
+   label('familyJoin',canImport?'Link & recover':'Link this device');
+   showButtons(canImport?['Join','Fresh']:['Join']);label('familyBack','Cancel');
+   $('familyJoin').focus({preventScroll:true})
+  }else if(!current){
+   showButtons(['Create']);
+   label('familyNote','Start here on your own device. You’ll get a private link for your other devices and a separate link for the player. Each profile keeps its own times and unlocks.');
+   label('familyStatus',cutoff?'The player link can recover earlier results and skip DD Ranch times.':'Your original browser save will stay separate.');
+  }else{
+   const parent=!!current.child;
+   showButtons(parent?['Watch','Parent','Player','Retry','Leave']:['Retry','Leave']);
+   label('familyNote',parent?'Use “My link” on your own devices. Use the player link on the player’s phone and iPad. Keep both links private.':'Your scores and open rides sync with the other devices linked to this player.');
+   label('familyStatus',message);
+   label('familyLeave','Unlink this device');
+   if(!parent){show('familyTable',true);display({...snapshot(),mask:codeMask()})}
+  }
+ }
+ async function guard(fn){
+  if(checking)return;
+  checking=true;error();
+  const buttons=[...ids.map(k=>'family'+k),'familyBack','saveChoices','confirmClear','disableCode','cancelChoices','cancelClear'];
+  for(const id of buttons)$(id).disabled=true;
+  if(onFamily())label('familyStatus',watch?'Checking…':'Syncing…');
+  try{await fn()}catch(e){error(e.message==='link'?'That link did not work. Copy a fresh link from the original device.':offline)}
+  finally{
+   checking=false;for(const id of buttons)$(id).disabled=false
+  }
+ }
+ async function connect(create,withLocal){
+  if(!canSave())return error('Enable browser storage before linking this device.');
+  if(current&&pref('cloud.pending'))return error('Sync your current profile before switching.');
+  const link=create?{key:randomKey(),child:randomKey(),before:cutoff}:invite;
+  if(!link||!onFamily())return;
+  const old=current;
+  let row=await request(link,create?'create':'read',create?{child:link.child}:{});
+  if(withLocal&&!old&&!link.child&&!pref('joined.'+link.key.slice(0,16))&&!row.generation){
+   const data=snapshot(link.before,true,row.data);
+   row=await request(link,'merge',{generation:row.generation,data})
+  }
+  if(!onFamily()||old!==current)return;
+  profileScope=scope(link.key);current=link;cutoff=link.before;invite=null;
+  install(row,true);save('cloud.pending',null);save('joined.'+link.key.slice(0,16),1);
+  save(linkKey,JSON.stringify(current));
+  setStatus('Synced');familyMenu();
+  label('familyStatus',create?'Ready. Copy each link to the right devices.':'Linked · '+Object.keys(row.data.pbs).length+' saved times');
+  $('familyBack').focus({preventScroll:true})
+ }
+ async function copy(player){
+  if(!current?.child)return;
+  const tag=player?'player='+current.child:'parent='+current.key+'.'+current.child;
+  const url='https://gogobrooksnbo.com/#'+tag+(current.before?'~'+current.before:'');
+  try{
+   await navigator.clipboard.writeText(url);
+   label('familyStatus',player?'Player link copied. Open it on both player devices.':'Your private link is copied. Open it on your other device.')
+  }catch{
+   const input=$('familyLink');input.value=url;show('familyLink',true);input.focus();input.select();
+   label('familyStatus','Copy this private link and keep it safe.')
+  }
+ }
+ async function view(){
+  if(!current?.child||!onFamily())return;
+  watch=true;viewRev=-1;settingsSection('familyPage','Player progress');
+  label('familyNote','Read only · Best times and unlocked rides on the player’s devices.');
+  label('familyStatus','Checking…');showButtons(['Retry']);show('familyTable',false);
+  await refreshView()
+ }
+ async function refreshView(){
+  if(!watch||!current?.child||!onFamily())return;
+  const link=current,row=await request(link,'view');
+  if(!watch||!onFamily()||current!==link||row.rev<viewRev)return;
+  viewRev=row.rev;display(row.data);show('familyTable',true);
+  label('familyStatus','Updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'}))
+ }
+ function leave(){
+  if(pref('cloud.pending'))return error('Sync your last ride before unlinking.');
+  if(!leaving){
+   showButtons(['Leave']);leaving=true;label('familyLeave','Yes, unlink');label('familyBack','Cancel');
+   label('familyStatus','You’ll need the private link to reconnect.');
+   label('familyNote','Return to this browser’s original save? Shared records will stay intact.');
+   return
+  }
+  save(linkKey,null);current=null;profileScope='';cutoff=0;leaving=false;restoreWins();updateMenu();settingsPage()
+ }
+ async function change(mask){
+  if(busy)return error('A sync is finishing. Try again in a moment.');
+  const link=current;if(!stillLinked(link?.key))return;
+  busy=true;
+  try{
+   const reset=mask===null;
+   const row=await request(link,reset?'reset':'merge',reset?version():{...version(),data:{...snapshot(),mask}});
+   if(!stillLinked(link.key))return;
+   install(row);setStatus('Synced');
+   if(row.conflict){settingsPage();error('The other device just saved. Review the updated rides and try again.');return}
+   if(reset){save('cloud.pending',null);afterClear()}else settingsPage()
+  }finally{busy=false;if(again){again=false;syncNow()}}
+ }
+ function openLink(){
+  const match=/^#(family|parent|player)(?:=([0-9a-f]{32})(?:\.([0-9a-f]{32}))?)?(?:~(\d{13}))?$/.exec(location.hash);
+  if(!match)return;
+  history.replaceState(null,'',location.pathname+location.search);
+  if(state!=='home')return;
+  const [,type,key,child,stamp]=match;
+  if(type==='family'){if(!current)cutoff=safeCut(stamp)}
+  else if(validKey(key)&&!!child===(type==='parent')){
+   invite=current?.key===key?null:{key,child,before:safeCut(stamp)}
+  }else return;
+  openSettings();familyMenu()
+ }
+ function start(){
+  show('familyButton',true);status();
+  $('familyButton').onclick=()=>{familyMenu();if(current)syncNow()};
+  $('familyCreate').onclick=()=>guard(()=>connect(true,false));
+  $('familyJoin').onclick=()=>guard(()=>connect(false,true));
+  $('familyFresh').onclick=()=>guard(()=>connect(false,false));
+  $('familyPlayer').onclick=()=>copy(true);$('familyParent').onclick=()=>copy(false);
+  $('familyWatch').onclick=()=>guard(view);
+  $('familyRetry').onclick=()=>guard(async()=>{if(watch)await refreshView();else{await syncNow();familyMenu()}});
+  $('familyLeave').onclick=leave;
+  $('familyBack').onclick=()=>{error();if(watch||leaving)familyMenu();else {invite=null;settingsPage()}};
+  $('settings').addEventListener('close',()=>{error();invite=null;watch=false;show('familyLink',false);$('familyLink').value=''});
+  $('settings').addEventListener('cancel',e=>{if(checking)e.preventDefault()});
+  window.addEventListener('hashchange',openLink);
+  window.addEventListener('storage',e=>{
+   if((e.key===storageKey(linkKey)||!e.key)&&getLink()?.key!==current?.key)location.reload()
+  });
+  const resume=()=>{
+   if(!current||document.hidden)return;
+   if(watch&&onFamily()){if(!checking)guard(refreshView)}
+   else if(!checking&&state==='home'&&(!$('settings').open||!$('scoresPage').hidden||onFamily()))syncNow()
+  };
+  document.addEventListener('visibilitychange',resume);
+  window.addEventListener('online',resume);
+  window.addEventListener('pageshow',e=>{if(e.persisted)resume()});
+  setInterval(resume,15000);
+  openLink();resume()
+ }
+ return {start,status,finished,edit:mask=>guard(()=>change(mask)),reset:()=>guard(()=>change(null))}
+})();
+
 boot().catch(e=>{console.error(e);failure('Unable to load the 3D scene. '+(e.message||'Try reopening in a browser.'))})
 
 })();
 </script><script>
 // Keep the downloadable game entirely offline. Only this website checks for releases.
 (() => {
-  const build = '534003bcdd17fc26';
+  const build = '90f711932e72505d';
   const home = document.getElementById('home');
   const settings = document.getElementById('settings');
   let pending = '', busy = false, leaving = false;
