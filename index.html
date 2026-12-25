@@ -2002,9 +2002,10 @@ function child(bike,who,t,dist,jump,steer,stumble=0,reach=0){
   head(shouldersY+.197,shouldersZ-.027,who,t);
   for(let s of [-1,1]){
    let a=[s*.143,shouldersY-.017,shouldersZ],b=[s*.208,handle[1]+.009,handle[2]],el= bend(a,b,.21,1);el[0]+=s*.045;
-   if(s===1&&reach>0){
-    b=lerp(b,[.565,1.18,.005],reach);
-    el=lerp(el,[.343,1.038,.021],reach)
+   if(s*reach>0){
+    const scale=who?.895:1;
+    b=lerp(b,[s*.545/scale,1.17/scale,.005],s*reach);
+    el=lerp(el,[s*.343,1.038,.021],s*reach)
    }
    ball(...a,.074,.073,.076,shirt,8,5);
    cyl(a,lerp(a,el,.69),.077,.067,shirt,8);
@@ -2323,7 +2324,7 @@ function person(step,c,hair,kid=false,pram=false,wave=false){
    cyl([s*.081,.893,0],knee,.111,.081,ink,7);cyl(knee,foot,.076,.052,0x304363,7);
    ball(foot[0],foot[1],foot[2]-.052,.08,.068,.153,trim,7,4);
    let e=[s*.235,1.084,-.081*s*sin(step)],hand=pram?[s*.207,.99,-.344]:[s*.217,.853,-.193*s*sin(step)-.111];
-   if(wave&&s===1){e=[.423,1.102,.032];hand=[.692,1.019,0]}
+   if(s===wave){e=[s*.423,1.102,.032];hand=[s*.692,1.019,0]}
    cyl([s*.19,1.337,0],e,.082,.058,c,7);cyl(e,hand,.054,.039,skin,7);
    ball(...hand,.052,.074,.051,skin,6,4);
    ball(s*.047,1.61+bounce,-.126,.017,.021,.011,ink,5,4)
@@ -2393,7 +2394,7 @@ function dachshund(time,dark){
 }
 function neighbors(d,t){
  for(let [z,s,col,kind]of [[27,-1,0xff5b55,0],[49,1,0x37a8c4,1],[85,-1,0xf7b328,2],[107,1,0xba5e80,0],[148,-1,0x26a698,1],[169,1,0x385b8d,0],[216,-1,0xf05444,1],[236,1,0xe47452,2],[270,1,0xffce42,3],[295,-1,0x319a9a,0],[320,1,0x785e9d,1],...moreLocals]){
-  if(z<d-10||z>d+56)continue;
+  if(z<d-10||z>d+56||volunteerNear(z,s,5))continue;
   let f=t+z,u=z+(kind===3?0:sin(f*.343)*2.68);
   place(u,s*(width(u)+1.105),.144,()=>{
    const a=cos(f*.343)>0?0:PI;
@@ -2582,9 +2583,11 @@ function bars(who,bike,steer){
 
 const walkZones=[49,107,169,236,270,320,377,433,486,558,632,705,769,854,912,1003,1070,1127,1197,1259];
 const moreLocals=[[350,-1,0x568fbc,0],[377,1,0x25b592,2],[409,-1,0xfba238,1],[433,1,0x474d91,0],[460,-1,0xe6494d,0],[486,1,0xed6842,1],[521,-1,0x38728e,2],[558,1,0xf7ae27,0],[604,-1,0x366684,0],[632,1,0x2c8d92,0],[661,-1,0xce3424,1],[705,1,0x345877,2],[742,-1,0x94529b,0],[769,1,0x377399,0],[785,-1,0xf3a434,2],[854,1,0x0ea9c2,1],[897,-1,0x424681,2],[912,1,0xfd6863,0],[944,-1,0x028e90,0],[1003,1,0x4570be,2],[1041,-1,0xb85f92,0],[1070,1,0x25a599,1],[1096,-1,0xf9be35,0],[1127,1,0x445262,0],[1171,-1,0xd34f39,1],[1197,1,0x03768a,2],[1221,-1,0x65afca,0],[1259,1,0xd77b41,0]];
+// Reserve a spot on the correct sidewalk for the whole encounter.
+const volunteerNear=(z,side,radius)=>R.items.some(it=>it.k==='five'&&Math.sign(it.lane)===side&&Math.abs(it.z-z)<radius);
 function localSports(d,t){
  for(let [z,kind]of course===1?[[22,0],[146,1],[263,0],[286,1],[363,0],[436,1]]:course===2?[[53,0],[97,1],[162,0],[224,1],[277,0],[364,1],[413,2],[482,0],[540,1],[591,0],[646,1],[693,0]]:[[119,0],[284,1],[379,2],[494,0],[552,1],[724,0],[879,2],[1022,1],[1141,0],[1207,2]]){
-  if(z>d+48||z<d-13)continue;
+  if(z>d+48||z<d-13||volunteerNear(z,-1,kind===2?3:7))continue;
   let a=t*.36+z,dir=cos(a)>0?0:PI,u=z+sin(a)*6;
   if(kind===2){
    place(z,-width(z)-1.18,.14,()=>{
@@ -2623,17 +2626,17 @@ function localSports(d,t){
  }
 }
 function fivePerson(it,t,dist){
- const caught=it.hit;
- place(it.z,width(it.z)+.455,.139,()=>{
-  group(O,PI,()=>person(0,it.variant?0x137aa7:0xe66929,it.variant?0x543d38:ink,false,false,1));
+ const caught=it.hit,side=Math.sign(it.lane);
+ place(it.z,side*(width(it.z)+.455),.139,()=>{
+  group(O,PI,()=>person(0,it.variant?0x137aa7:0xe66929,it.variant?0x543d38:ink,false,false,side));
   if(!caught){
    const y=2.11+.055*sin(t*3.82);
-   panel(-.22,y,0,1.26,.575,WHT,45);
-   for(let s of [-1,1])ball(-.67+.133*s*cos(t*3),1.195+.154*s*sin(t*3),0,.044,.044,.044,gold,6,3,14)
+   panel(-.22*side,y,0,1.26,.575,WHT,45);
+   for(let s of [-1,1])ball(-.67*side+.133*s*cos(t*3),1.195+.154*s*sin(t*3),0,.044,.044,.044,gold,6,3,14)
   }else if(dist<4.1){
    for(let j=0;j<7;j++){
     let a=j*TAU/7;
-    ball(-.653+.183*dist*cos(a),1.18+.177*dist*sin(a),0,.045,.046,.045,j%2?cream:gold,5,3,14)
+    ball(-.653*side+.183*dist*cos(a),1.18+.177*dist*sin(a),0,.045,.046,.045,j%2?cream:gold,5,3,14)
    }
   }
  })
@@ -3244,6 +3247,7 @@ function northEndHomes(){
 }
 
 const sand=0xefd199,stone=0xc09e73;
+const coastalParking=[[],[11,19,29,139,159,171,239,255,267,283,295,349,435,482],[46,65,79,165,182,237,245,273,283,343,360,409,427,451,506,521,539,596,605,637,677,701]];
 const coastCuts=[[],[[50,116,1],[85,117,0],[121,118,-1],[182,119,1],[216,120,-1],[317,121,1],[409,122,1]],[[13,123,-1],[380,125,-1],[501,0,-1],[562,126,-1],[665,0,-1],[745,127,-1]]];
 function shoreSign(d,s,id,x=5.92,h=2.88,w=3.18){
  place(d,s*x,.118,()=>{
@@ -3327,7 +3331,7 @@ function streets(){
  for(let d of shores?[3,33,69,109,143,165,191,243,272,298,348,391,437,477]:[6,41,94,133,170,204,236,270,296,321,355,392,420,456,498,534,567,602,648,680,711,762])
   waterfrontLamp(d,d%3?1:-1);
  let carIndex=shores?1:3;
- for(let d of shores?[11,19,29,139,159,171,239,255,267,283,295,349,435,482]:[46,65,79,165,182,237,245,273,283,343,360,409,427,451,506,521,539,596,605,637,677,701]){
+ for(let d of coastalParking[course]){
   // Curb parking is outside the playable lanes.
   const model=fleetOrder[carIndex++%fleetOrder.length];
   place(d,curbCarX(d,-1,model),-.033,()=>auto(0,0,0,pick([0xc4cfce,0x31465c,0xeee9db,0x6f8189,0x99342a]),model),true,shores&&d<195?PI:0);
@@ -3807,7 +3811,7 @@ function seaItem(k,t){
 function beachLife(d,t){
  for(let j=Math.max(0,Math.floor((d-23)/13.83));j*13.83<d+69;j++){
   let k=10+j*13.83+2.83*sin(j*5+t*.39),s=j%3===1?-1:1;
-  if(coastCuts[course].some(([v])=>Math.abs(v-k)<6.8)||R.items.some(it=>it.k==='five'&&s===1&&Math.abs(it.z-k)<4))continue;
+  if(coastCuts[course].some(([v])=>Math.abs(v-k)<6.8)||volunteerNear(10+j*13.83,s,5))continue;
   let c=[0x28a4a6,0xf3553f,0xf79b23,0x2175aa,0xfd7852,teal][j%6];
   place(k,s*6.425,.137,()=>{
    let p=(sin(j*5+t*.39+1.57))<0;
@@ -3857,8 +3861,26 @@ const localFlock=['crow','sparrow','dove'];
 const isBird=k=>k==='hawk'||k==='gull'||k==='pelican'||localFlock.includes(k);
 const snacks=['pizza','taco','milkshake'];
 const bonus=k=>k==='five'||k==='pad'||snacks.includes(k);
+// On the coast the outer left lane runs beside a parking strip. Only
+// approach that curb through a clear gap. Malaga's parked cars also
+// block the approach lane, so check from the previous encounter.
+function leftFiveClear(z,prev){
+ if(course)return !coastalParking[course].some(p=>Math.abs(z-p)<15)
+  &&(course!==1||[322,371].every(p=>Math.abs(z-p)>6));
+ return !parkingBetween(Math.min(prev-3.1,z-14),z+16,-1)
+  &&junctions.every(j=>j.s>0||Math.abs(z-j.d)>12)
+}
 function plan(random){
  if(course===3)return ranchPlan(random);
+ // A shuffle can block all paths to a curb. Try a fresh layout rather
+ // than dropping a high five. The midpoint layout is a tested fallback.
+ for(let i=0;i<8;i++){
+  const layout=streetPlan(random);
+  if(layout)return layout
+ }
+ return streetPlan(()=>.5)
+}
+function streetPlan(random){
  const pick=a=>a[Math.min(a.length-1,Math.floor(random()*a.length))];
  const kind=k=>({soccer:'ball',hole:'drain',ball:'beachball',arrow:'pad',bubble:'puddle'})[k]||k;
  const pattern=hard?hardPattern:normalPattern,rows=[];
@@ -3908,7 +3930,30 @@ function plan(random){
  for(let [i,r] of rows.entries()){
   if(r.kinds[0]!=='five'||fiveClear(i))continue;
   let other=rows.map((b,j)=>j).filter(j=>rows[j].kinds[0]!=='car'&&!bonus(rows[j].kinds[0])&&fits('five',j,i)).sort((a,b)=>Math.abs(a-i)-Math.abs(b-i))[0];
-  if(other!==undefined){let b=rows[other];[r.kinds,b.kinds]=[b.kinds,r.kinds]}
+  if(other===undefined)return null;
+  const b=rows[other];[r.kinds,b.kinds]=[b.kinds,r.kinds]
+ }
+ // Split between curbs on each run. Keep the shuffled locations if clear,
+ // otherwise swap a volunteer with a nearby encounter, preserving the
+ // number of pickups, recovery distance, and lane choices for both rides.
+ const volunteers=rows.filter(r=>r.kinds[0]==='five');
+ const leftCount=Math.floor(volunteers.length/2)+(volunteers.length%2 && random()<.5 ? 1 : 0);
+ const candidates=rows.map((r,i)=>i).filter(i=>rows[i].kinds[0]!=='car'&&fiveClear(i)
+  &&rows[i-1]?.kinds[0]!=='car'&&leftFiveClear(rows[i].z,rows[i-1]?.z??0));
+ for(let n=0;n<leftCount;n++){
+  const pairs=[];
+  for(const a of volunteers){
+   const j=rows.indexOf(a);
+   if(a.edge||a.kinds[0]!=='five')continue;
+   for(const i of candidates){
+    const b=rows[i];
+    if(b.edge||(i!==j&&b.kinds[0]==='five')||!fits('five',i,j))continue;
+    pairs.push({a,b,cost:Math.abs(a.z-b.z)+random()*35})
+   }
+  }
+  if(!pairs.length)return null;
+  const {a,b}=pairs.reduce((p,q)=>p.cost<q.cost?p:q);
+  [a.kinds,b.kinds]=[b.kinds,a.kinds];b.edge=leftEdge
  }
  // Work backwards from each curbside high five. Every selected route
  // must be reachable from the previous encounter even on a boosted bike.
@@ -3916,9 +3961,10 @@ function plan(random){
  for(let i=rows.length-1;i>=0;i--){
   // Leave room to steer past a parked car on either side of the street.
   const free=lanes.filter(l=>laneClear(l,(rows[i-1]?.z??0)-3.1,rows[i].z+14));
-  const opts=rows[i].kinds[0]==='five'?[rightEdge]:free;
+  const opts=rows[i].kinds[0]==='five'?[rows[i].edge??rightEdge]:free;
   const steps=rows[i+1]?laneSteps(rows[i+1].z-rows[i].z):0;
-  allowed[i]=opts.filter(l=>!allowed[i+1]||allowed[i+1].some(n=>Math.abs(n-l)<=steps))
+  allowed[i]=opts.filter(l=>!allowed[i+1]||allowed[i+1].some(n=>Math.abs(n-l)<=steps));
+  if(!allowed[i].length)return null
  }
  // Each pizza slot in the course data is a food pickup. Draw without
  // replacement and reuse the existing variant roll to preserve lane plans.
@@ -4112,12 +4158,22 @@ function droneView(d,portrait,asp){
  }
  return {eye,target,fov:span}
 }
+// Ease out to the approaching hand from either outside lane. The coastal
+// parking strip makes the left-hand approach longer than the right.
+function fivePose(d,lane,z,edge){
+ const side=Math.sign(edge),gap=Math.abs(z-d),across=Math.abs(lane-edge);
+ const approach=smooth(1-gap/12)*smooth((1.15-across)/.85);
+ const x=mix(laneX(lane,d),side*(width(d)-.78),approach);
+ const reach=side*smooth(1-gap/4)*smooth((.75-across)/.54);
+ return {x,reach}
+}
 function drawFrame(w,h,phone=false){
  const r=R,d=preview?preview.d:r.d,home=state==='home',rideT=activeTime;
  const near5=(!home&&!preview)&&r.items.find(it=>it.k==='five'&&Math.abs(it.z-d)<12);
- const reach=near5?smooth(1-Math.abs(near5.z-d)/4)*smooth((r.lane-rightEdge+.64)/.55):0;
+ const hi=near5&&fivePose(d,r.lane,near5.z,near5.lane);
+ const reach=hi?hi.reach:0;
  const glide=course===3&&!preview&&!home?smooth((d-END+17)/17):0;
- const x=home?laneCenter:laneX(r.lane,d)*(1-.96*glide)+(near5?(width(d)-.61-laneX(rightEdge,d))*smooth(1-Math.abs(near5.z-d)/12)*clamp(r.lane-rightEdge+1):0),asp=w/h,portrait=asp<.95;
+ const x=home?laneCenter:hi?hi.x:laneX(r.lane,d)*(1-.96*glide),asp=w/h,portrait=asp<.95;
  const reachWheel=(bike?.454:.355)*(who?.895:1),contact=1-clamp(r.jump*3);
  const frontH=bump(d+reachWheel,x),rearH=bump(d-reachWheel,x),rise=(frontH+rearH)*.5*contact;
  const corner=smooth(1-nearestTurn(d)/18),bounce=.008*sin(d*2.06)+rise*.43;
@@ -4284,9 +4340,9 @@ function rivalPose(g,t){
    lane=clearCurb(lane,parked.side,clearance)
   }
  }
- const reach=close.k==='five'?smooth(1-Math.abs(close.z-d)/4):0;
+ const five=a.k==='five'?a:b.k==='five'?b:null;
+ const {x,reach}=five?fivePose(d,lane,five.z,five.line):{x:laneX(lane,d),reach:0};
  const diff=t-close.t;
- const x=mix(laneX(lane,d),width(d)-.61,reach);
  const jump=close.jump?Math.max(0,1-(diff/.4)**2)*jumpHeight:0;
  const stumble=close.bump&&diff>0?clamp(1-diff/.46):0;
  const steer=((b.line-a.line)*2.8*change*(1-change))+.55*stumble*sin(31*t);
@@ -5547,7 +5603,7 @@ function pause(){
  if(state==='finish'&&course===3)quietDogs();
  if(!['ready','race'].includes(state))return;
  releaseSteer();pausedFrom=state;state='pause';hush();sync();label('title','Paused');show('resume',true);label('retry','Restart');
- label('result',course===3?'Keep right for oncoming traffic. Steer around swooping hawks and jump over chickens, coyotes and snakes. Follow the white fence up the lane and turn left between the lanterns.':'Tap to change lanes or hold to steer. '+(R.rival?'Race best shows a ghost with a gold crown. You can ride through it. ':'')+'Both rides jump the same. Jump over small obstacles, snakes, dogs, balls and seals. Steer around birds.'+(course!==1||hard?' Dodge cars or lose five seconds.':'')+' Grab pizza, tacos, milkshakes or arrows for speed. Use the far right lane for high fives. Each one freezes the clock and ghost for two seconds.');
+ label('result',course===3?'Keep right for oncoming traffic. Steer around swooping hawks and jump over chickens, coyotes and snakes. Follow the white fence up the lane and turn left between the lanterns.':'Tap to change lanes or hold to steer. '+(R.rival?'Race best shows a ghost with a gold crown. You can ride through it. ':'')+'Both rides jump the same. Jump over small obstacles, snakes, dogs, balls and seals. Steer around birds.'+(course!==1||hard?' Dodge cars or lose five seconds.':'')+' Grab pizza, tacos, milkshakes or arrows for speed. Watch both sidewalks for high fives. Use the nearest outside lane. Each one freezes the clock and ghost for two seconds.');
  $('resume').focus({preventScroll:true})
 }
 function resume(){if(state!=='pause')return;state=pausedFrom;lastFrame=0;sync();wake();soundtrack()}
@@ -5729,7 +5785,7 @@ boot().catch(e=>{console.error(e);failure('Unable to load the 3D scene. '+(e.mes
 </script><script>
 // Keep the downloadable game entirely offline. Only this website checks for releases.
 (() => {
-  const build = 'ba60ae7d49332ef6';
+  const build = '534003bcdd17fc26';
   const home = document.getElementById('home');
   const settings = document.getElementById('settings');
   let pending = '', busy = false, leaving = false;
