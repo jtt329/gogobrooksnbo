@@ -205,7 +205,7 @@ kbd{font:inherit;border:1px solid #fff8;border-radius:.345em;background:#102c3b7
  #settings:not([open]){display:none}
  #settings::backdrop{background:#061d31ad;backdrop-filter:blur(4px)}
  #settings h2{font-size:1.5em}
- #scoresPage,#confirmPage,#choicePage,#familyPage{display:grid;gap:.85em}
+ #scoresPage,#confirmPage,#choicePage,#boardPage{display:grid;gap:.85em}
  #settings table{font-size:.79em;line-height:1.2;font-variant-numeric:tabular-nums;width:100%;border-collapse:collapse}
  #settings td,#settings th{padding:.77em .12em;text-align:right;border-bottom:1px solid #ffffff22;white-space:nowrap}
  #settings th:first-child{text-align:left}
@@ -224,7 +224,7 @@ kbd{font:inherit;border:1px solid #fff8;border-radius:.345em;background:#102c3b7
  #settings .primary{font-size:1em}
  #settings button{touch-action:manipulation}
  #settings .actions{display:grid;grid-template-columns:1fr 1fr;gap:.56em}
- #settings .actions button,#familyPage button{min-height:40px;height:auto;padding:.58em .44em;letter-spacing:0}
+ #settings .actions button{min-height:40px;height:auto;padding:.58em .44em;letter-spacing:0}
  #settings .actions .primary{margin:0;font-size:.94em}
  #settings .choices td,#settings .choices th{text-align:center;padding:.28em .16em}
  #settings .choices th:first-child{text-align:left}
@@ -232,15 +232,52 @@ kbd{font:inherit;border:1px solid #fff8;border-radius:.345em;background:#102c3b7
  .choices button{background:#071e2f;color:#e1eaf2;min-height:42px;width:100%;border:1px solid #ffffff55;border-radius:.66em;font-size:.94em;font-weight:800}
  .choices button[aria-pressed=true]{color:#072735;background:var(--ice);border-color:var(--ice)}
  .choices button[disabled]{background:none;color:#a2bbbF;border:1px dashed #ffffff32;cursor:default}
- #familyButton{min-height:40px;background:#103e4f;border-color:#5cffdf66;color:var(--ice);letter-spacing:0}
- #settings #familyNote{font-size:.85em;color:#e5f2f8}
- #familyStatus{color:var(--ice);font-size:.82em;font-weight:750;line-height:1.45}
- #settings #familyTable td{padding:.6em .13em}
- #familyPage input{width:100%;font-size:16px;user-select:text;-webkit-user-select:text;background:#061f32;border:1px solid var(--ice);border-radius:.5em;padding:.6em;color:white}
+ #trophy{color:var(--sun);border-color:#ffe67b99}#trophy svg{width:1.27em;height:1.27em}
+#settings:has(#boardPage:not([hidden])){width:min(24.5em,94vw);padding:1.24em}
+#settings .sharedInfo{color:#b8d4de;font-size:max(13px,.72em);font-weight:680;line-height:1.32}
+#scoreLink{color:var(--ice);background:#5cffdf10;border-color:#5cffdf59}
+#boardPage{min-width:0;display:grid;gap:.88em}
+#boardPage .courses{grid-auto-rows:3.35em}
+#boardPage .mode{font-size:clamp(12px,3.48vw,.85em);height:100%;min-height:40px}
+#boardPage button{touch-action:manipulation}
+#boardPage .courses .mode{font-size:clamp(12px,3.3vw,.78em)}
+#boardPage #leaders{font-size:max(14px,.84em);font-weight:780;letter-spacing:0}
+#leaders th,#leaders td{padding:.67em .22em;text-align:center}
+#leaders tr>:last-child{text-align:right}
+#leaders tr>:first-child{width:15%;text-align:center}
+#leaders th{font-size:.86em}
+#leaders td:nth-child(2){font-weight:950;letter-spacing:.07em}
+#leaders td:last-child{font-size:1.1em;font-weight:900}
+#leaders tbody th span{display:grid;place-items:center;background:#ffffff0e;border-radius:50%;margin:auto;width:2.12em;height:2.12em;color:#bcd3dc;font-weight:900}
+#leaders tr[data-full=true]:nth-child(1) span{color:#453109;background:var(--sun)}
+#leaders tr[data-full=true]:nth-child(2) span{color:#163148;background:#d4e5f1}
+#leaders tr[data-full=true]:nth-child(3) span{color:#452315;background:#ecab7c}
+#leaders tr[data-full=true]:first-child td:last-child{color:var(--sun)}
+#leaders tbody tr[data-mine=true]{background:#5cffdf1c;color:var(--ice)}
+#leaders tr[data-full=false] td{color:#7691a5}
+#leaders .rideType{font-size:.78em;color:#c4d9e3}
+#leaders .rideType small{display:block;opacity:.82;font-size:.91em;margin-top:.18em}
+#newScore{background:#102f41;border:1px solid #5cffdf66;border-radius:.9em;padding:.65em .75em;display:grid;gap:.35em}
+.rankLine{display:flex;align-items:center;justify-content:center;gap:.5em}
+#rankBadge{color:var(--ink);background:var(--sun);font-size:.88em;font-weight:950;padding:.21em .52em;border-radius:.42em}
+#rankTitle{color:var(--ice);font-size:.93em;font-weight:875}
+#initialForm{display:grid;grid-template-columns:minmax(0,1fr) 1fr .78fr;gap:.48em;align-items:center}
+#initialForm label{grid-column:1/-1;color:#dce8ef;font-size:max(.68em,13px);line-height:1.3}
+#initials,#initialForm button{border-radius:.58em;height:42px;font:inherit;font-weight:860;min-width:0;font-size:max(16px,.88em);touch-action:manipulation}
+#initials{width:100%;background:#051b2b;color:white;text-transform:uppercase;letter-spacing:.12em;text-align:center;padding:0;border:1px solid #ffffff80;user-select:text;-webkit-user-select:text}
+#initials::placeholder{color:#90a4b4}
+#saveTag{background:var(--ice);color:var(--ink)}#saveTag:disabled{opacity:.58}
+#skipTag{background:#ffffff15}
+#viewRank{font-size:max(14px,.78em);min-height:32px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+#initialForm button:focus-visible,#initials:focus{outline:2px solid var(--sun)}
+#panel:has(#newScore:not([hidden])) .card{padding:1.15em 1.45em;gap:.66em;max-height:94dvh}
+@media(max-height:535px){#newScore{padding:.42em .64em}#settings:has(#boardPage:not([hidden])){padding:1em}#boardPage{gap:.5em}}
+@media(max-width:375px){#tools{gap:4px}#tools:has(#trophy:not([hidden])) .disk{width:34px;height:34px}#mast .logo{width:53vw}#mast .eyebrow{letter-spacing:.12em}#settings:has(#boardPage:not([hidden])){padding:1em}.card:has(#newScore:not([hidden])){width:94vw}}
+
  #settings #syncError{color:#ffdb93;font-size:.86em;font-weight:700}
- #familyPage button:disabled{opacity:.65}
+ #boardPage button:disabled{opacity:.65}
  #settings{grid-template-columns:minmax(0,1fr)}
- #familyPage,#choicePage,#scoresPage{min-width:0;grid-template-columns:minmax(0,1fr)}
+ #boardPage,#choicePage,#scoresPage{min-width:0;grid-template-columns:minmax(0,1fr)}
  #settings .actions button{min-height:44px}
  @media(max-height:535px){#settings{font-size:15px;width:min(25em,94vw)}#settings .choices button{min-height:38px}}
  @media(max-width:370px){#settings{padding:1em;font-size:15px;width:95vw}}
@@ -252,7 +289,7 @@ kbd{font:inherit;border:1px solid #fff8;border-radius:.345em;background:#102c3b7
   .courses .mode[data-locked=true]{font-size:.80em}
   #mast .eyebrow{margin-bottom:.49em}
   #settings{font-size:min(3.4vh,15px);gap:.42em;padding:1em 1.5em}
-  #scoresPage,#confirmPage,#choicePage,#familyPage{gap:.51em}
+  #scoresPage,#confirmPage,#choicePage,#boardPage{gap:.51em}
  }
  @media(max-width:800px) and (min-width:681px) and (max-aspect-ratio:94/100){#mast .logo{width:58vw}}
  @media(max-width:430px){#mast .logo{width:56vw}#tools{gap:6px}.disk{width:37px;height:37px}}
@@ -353,6 +390,9 @@ kbd{font:inherit;border:1px solid #fff8;border-radius:.345em;background:#102c3b7
  </div></div>
 </section>
 <div id="tools">
+ 
+<button id="trophy" class="disk" aria-label="Top 5 times" aria-haspopup="dialog" title="Top 5 times" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0zm0 2H2v2q0 4 5 4m11-6h4v2q0 4-5 4m-5 3v4m-4 3h8l-1-3H9z"/></svg></button>
+
  <button id="settingsButton" class="disk" aria-label="Settings" title="Settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="1.9" d="m9.9 2-.6 2.4-1.9.9L5 4.4 2.7 8.2 4.6 10v4l-1.9 1.8L5 19.6l2.4-.9 1.9.9.6 2.4h4.2l.6-2.4 1.9-.9 2.4.9 2.3-3.8-1.9-1.8v-4l1.9-1.8L19 4.4l-2.4.9-1.9-.9-.6-2.4Z"/><circle cx="12" cy="12" r="3.5"/></svg></button>
  <button id="audio" class="disk" title="Sound (M)" aria-label="Sound"><svg><use id="speaker" href="#soundon"/></svg></button>
  <button id="cam" class="disk" title="Switch view (C)" aria-label="Switch camera" hidden><svg><use href="#camico"/></svg></button>
@@ -363,6 +403,18 @@ kbd{font:inherit;border:1px solid #fff8;border-radius:.345em;background:#102c3b7
  <div class="eyebrow"><i class="lines"></i><span id="panelCourse">Malaga Loop</span></div>
  <h2 id="title">Paused</h2><div id="finishGoal" role="status" hidden></div><p id="result"></p>
  <div id="breakdown" hidden><div>Ride time<b id="rideTime"></b></div><div>High fives<b id="handTime"></b></div><div><span id="bestLabel">Best</span><b id="bestTime"></b></div></div>
+ 
+<section id="newScore" hidden>
+ <div class="rankLine"><b id="rankBadge"></b><strong id="rankTitle" role="status"></strong></div>
+ <form id="initialForm" autocomplete="off">
+  <label for="initials">Your initials will be public. Use 1–3 letters.</label>
+  <input id="initials" placeholder="ABC" maxlength="3" aria-label="Initials" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done">
+  <button id="saveTag" type="submit" disabled>Save</button>
+  <button id="skipTag" type="button">Skip</button>
+ </form>
+ <button id="viewRank" type="button" hidden>View top 5</button>
+</section>
+
  <button id="pauseRival" class="challenge" aria-pressed="false" hidden>Race best<i></i></button>
  <button id="resume" class="primary">Resume</button>
  <button id="advance" class="primary" hidden><span id="advanceName"></span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
@@ -381,18 +433,21 @@ kbd{font:inherit;border:1px solid #fff8;border-radius:.345em;background:#102c3b7
     <tr><th scope="row">DD Ranch</th><td id="pb30"></td><td id="pb31"></td></tr>
    </tbody>
   </table>
-  <button class="secondary" id="familyButton" hidden>Family saves</button>
+  
+<button class="secondary" id="scoreLink">View top 5 times</button>
+<p class="sharedInfo" id="onlineState" role="status">Connecting…</p>
+
   <form id="codeForm" autocomplete="off">
-   <input id="courseCode" type="text" aria-label="Course code" aria-errormessage="codeError" placeholder="Course code" maxlength="24" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go">
-   <button class="secondary" type="submit">Apply</button>
+   <input id="courseCode" type="password" aria-label="Course code" aria-errormessage="codeError" placeholder="Course code" maxlength="24" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go">
+   <button class="secondary" id="applyShared" type="submit">Apply</button>
   </form>
   <p id="codeError" role="alert" hidden>That code didn’t work. Try again.</p>
   <div id="codeEnabled" hidden><span id="codeStatus" role="status"></span><button class="secondary" id="disableCode">Turn off</button></div>
-  <button id="clearTimes" class="secondary danger">Clear best times</button>
+  
   <button id="closeSettings" class="primary" autofocus>Done</button>
  </div>
  <div id="choicePage" hidden>
-  <p>Tap a ride to open or lock it. Earned rides stay open.</p>
+  <p>Changes apply to everyone. Earned rides stay open.</p>
   <table id="pickTable" class="choices"><thead><tr><th scope="col">Course</th><th scope="col">Normal</th><th scope="col">Hard</th></tr></thead><tbody>
    <tr><th scope="row">Malaga Loop</th><td><button id="pick00"></button></td><td><button id="pick01"></button></td></tr>
    <tr><th scope="row">La Jolla Shores</th><td><button id="pick10"></button></td><td><button id="pick11"></button></td></tr>
@@ -400,32 +455,31 @@ kbd{font:inherit;border:1px solid #fff8;border-radius:.345em;background:#102c3b7
    <tr><th scope="row">DD Ranch</th><td><button id="pick30"></button></td><td><button id="pick31"></button></td></tr>
   </tbody></table>
   <div class="actions"><button id="selectAll" class="secondary">Open all</button><button id="selectNone" class="secondary">Earned only</button></div>
-  <div class="actions"><button id="cancelChoices" class="secondary">Cancel</button><button id="saveChoices" class="primary">Save choices</button></div>
+  <button id="clearTimes" class="secondary danger">Clear everyone’s times</button><div class="actions"><button id="cancelChoices" class="secondary">Cancel</button><button id="saveChoices" class="primary">Save choices</button></div>
  </div>
- <div id="familyPage" hidden>
-  <p id="familyNote"></p>
-  <table id="familyTable" class=""><thead><tr><th scope="col">Course</th><th scope="col">Normal</th><th scope="col">Hard</th></tr></thead><tbody>
-   <tr><th scope="row">Malaga Loop</th><td id="family00"></td><td id="family01"></td></tr>
-   <tr><th scope="row">La Jolla Shores</th><td id="family10"></td><td id="family11"></td></tr>
-   <tr><th scope="row">The Cove</th><td id="family20"></td><td id="family21"></td></tr>
-   <tr><th scope="row">DD Ranch</th><td id="family30"></td><td id="family31"></td></tr>
-  </tbody></table>
-  <div id="familyStatus" role="status"></div>
-  <button id="familyCreate" class="primary">Create family saves</button>
-  <button id="familyJoin" class="primary">Link this device</button>
-  <button id="familyFresh" class="secondary">Link without importing</button>
-  <button id="familyWatch" class="primary">View player progress</button>
-  <button id="familyPlayer" class="secondary">Copy player link</button>
-  <button id="familyParent" class="secondary">Copy my link</button>
-  <input id="familyLink" aria-label="Private device link" readonly hidden>
-  <button id="familyRetry" class="secondary">Sync now</button>
-  <button id="familyLeave" class="secondary">Unlink this device</button>
-  <button id="familyBack" class="secondary">Back</button>
+ 
+<section id="boardPage" hidden>
+ <div class="modes courses" role="group" aria-label="Leaderboard course">
+  <button id="board0" class="mode">Malaga<br>Loop</button>
+  <button id="board1" class="mode">La Jolla<br>Shores</button>
+  <button id="board2" class="mode">The<br>Cove</button>
+  <button id="board3" class="mode">DD<br>Ranch</button>
  </div>
+ <div class="modes" role="group" aria-label="Leaderboard difficulty">
+  <button id="boardNormal" class="mode">Normal</button><button id="boardHard" class="mode">Hard</button>
+ </div>
+ <table id="leaders" aria-label="Top five">
+  <thead><tr><th scope="col">Rank</th><th scope="col">Initials</th><th scope="col">Ride</th><th scope="col">Time</th></tr></thead>
+  <tbody><tr id="place0"><th scope="row"><span>1</span></th><td id="place0Tag"></td><td class="rideType"><b id="place0Ride"></b><small id="place0Who"></small></td><td id="place0Time"></td></tr><tr id="place1"><th scope="row"><span>2</span></th><td id="place1Tag"></td><td class="rideType"><b id="place1Ride"></b><small id="place1Who"></small></td><td id="place1Time"></td></tr><tr id="place2"><th scope="row"><span>3</span></th><td id="place2Tag"></td><td class="rideType"><b id="place2Ride"></b><small id="place2Who"></small></td><td id="place2Time"></td></tr><tr id="place3"><th scope="row"><span>4</span></th><td id="place3Tag"></td><td class="rideType"><b id="place3Ride"></b><small id="place3Who"></small></td><td id="place3Time"></td></tr><tr id="place4"><th scope="row"><span>5</span></th><td id="place4Tag"></td><td class="rideType"><b id="place4Ride"></b><small id="place4Who"></small></td><td id="place4Time"></td></tr></tbody>
+ </table>
+ <p class="sharedInfo" id="boardState" role="status"></p>
+ <button class="primary" id="boardDone">Done</button>
+</section>
+
  <p id="syncError" role="alert" hidden></p>
  <div id="confirmPage" hidden>
   <p id="clearMessage">This erases all bike and scooter records. Only Malaga Loop on Normal will be open again. You can’t undo this.</p>
-  <button id="cancelClear" class="primary">Keep my times</button>
+  <button id="cancelClear" class="primary">Keep times</button>
   <button id="confirmClear" class="secondary danger">Clear times and lock courses</button>
  </div>
 </dialog>
@@ -5387,11 +5441,10 @@ function prepareGallop(){
 
 const $=id=>document.getElementById(id),canvas=$('road');
 const storageFallback=new Map();
-// Profiles only scope race data. Device controls and the original local save
-// stay untouched. The offline build never installs a sync adapter.
-let family=null,profileScope='';
+// Keep site race data separate from the offline edition and browser preferences.
+let shared=null,raceScope='';
 function storageKey(k){
- return 'dash3d.'+(/^(?:loop\.|shores\.|cove\.|ranch\.|checked|unlocked\.|coursePass|earnedCopy|cloud\.)/.test(k)?profileScope:'')+k
+ return 'dash3d.'+(/^(?:loop\.|shores\.|cove\.|ranch\.|checked|unlocked\.|coursePass|earnedCopy|cloud\.)/.test(k)?raceScope:'')+k
 }
 function pref(k,v=null){
  k=storageKey(k);if(storageFallback.has(k))return storageFallback.get(k)??v;
@@ -5586,7 +5639,7 @@ function codeControls(){
  const mask=codeMask();
  $('courseCode').value='';
  $('courseCode').setAttribute('aria-invalid','false');
- show('codeError',false);show('codeForm',true);show('codeEnabled',!!mask);
+ show('codeError',false);show('codeForm',true);show('codeEnabled',!shared&&!!mask);
  label('codeStatus',mask===allSlots?'All courses open':'Custom unlocks on');
  $('courseCode').placeholder=mask?'Re-enter code to edit':'Course code'
 }
@@ -5597,13 +5650,14 @@ function scores(){
  }
 }
 function settingsSection(id,title){
- for(const p of ['scoresPage','confirmPage','choicePage','familyPage'])show(p,p===id);
+ for(const p of ['scoresPage','confirmPage','choicePage'])show(p,p===id);
+ if(shared)show('boardPage',id==='boardPage');
  show('syncError',false);label('settingsTitle',title);$('settings').scrollTop=0
 }
 function settingsPage(confirming=false){
  settingsSection(confirming?'confirmPage':'scoresPage',confirming?'Clear best times?':'Settings');
- if(!confirming){codeControls();scores();family?.status()}
- else label('clearMessage','This erases all bike and scooter records '+(profileScope?'on every device linked to this profile':'in this browser')+'. Only Malaga Loop on Normal will be open again. You can’t undo this.');
+ if(!confirming){codeControls();scores();shared?.status()}
+ else label('clearMessage',shared?'This clears all eight leaderboards and locks every ride except Malaga Loop on Normal for everyone. You can’t undo this.':'This erases all bike and scooter records in this browser. Only Malaga Loop on Normal will be open again. You can’t undo this.');
  if(!$('settings').open)$('settings').showModal();
  $(confirming?'cancelClear':'closeSettings').focus({preventScroll:true})
 }
@@ -5622,17 +5676,16 @@ function applyCode(e){
  e.preventDefault();
  if(!$('settings').open||$('scoresPage').hidden)return;
  const field=$('courseCode');
- if(field.value.replace(/[\s-]/g,'').toUpperCase()!=='GOGOBO'){
-  field.setAttribute('aria-invalid','true');show('codeError',true);
-  field.focus();field.select();return
- }
+ if(shared){shared.authorize(field.value);return}
+}
+function chooseUnlocks(){
  codeControls();picks=codeMask();paintChoices();
  settingsSection('choicePage','Choose unlocks');
  $('saveChoices').focus({preventScroll:true})
 }
 function commitChoices(mask){
  if(!$('settings').open)return;
- if(profileScope){family.edit(mask);return}
+ if(shared){shared.edit(mask);return}
  setMask(mask);showProgress();settingsPage()
 }
 function disableCode(){commitChoices(0)}
@@ -5642,7 +5695,7 @@ function openSettings(){
 }
 function resetTimes(){
  if(!$('settings').open||$('confirmPage').hidden)return;
- if(profileScope){family.reset();return}
+ if(shared){shared.reset();return}
  eraseProgress();
  afterClear()
 }
@@ -5853,6 +5906,7 @@ function sync(){
  show('home',home);show('veil',home);show('hud',running);show('panel',state==='pause'||state==='finish');show('scenery',state==='map');show('breakdown',state==='finish');
  show('pauseRival',state==='pause'&&!!R?.rival);
  show('settingsButton',home);
+ if(shared)shared.screen(home);
  show('advance',state==='finish'&&!!R?.nextRace);
  show('finishGoal',state==='finish'&&!!R?.goalText);
  show('pause',running);show('cam',running);show('tools',home||running);
@@ -5889,6 +5943,7 @@ function start(){
  if(isLocked()||$('settings').open)return;
  if(loadingScene){wake();pendingAction=start;return}
  hush();wake();setup();state='ready';lastFrame=0;cue(414,397,.139,.08);
+ shared?.begin();
  R.rival=makeRival(recordHolder(),R.rows,R.items);R.showRival=raceBest;
  clockGoal();sync();soundtrack()
 }
@@ -5905,7 +5960,7 @@ function finishRace(){
  if(course===3)stopMusic(.24);else hush();
  const prior=recordHolder(),old=record(),cs=hundredths(score()),time=cs/100;
  const newBest=!prior||cs<hundredths(prior.time);
- if(!old||cs<hundredths(old)){
+ if(!shared&&(!old||cs<hundredths(old))){
   save(timeKey(),time);
   save(timeKey()+'.holder',JSON.stringify({time,who,bike,setAt:Date.now(),assisted:!!earnedNeeds(course,hard).length||codeMask()===allSlots}))
  }
@@ -5938,7 +5993,7 @@ function finishRace(){
    R.goalText='Finish '+goalLabel(course,hard)+' to earn this win.'
   }
  }
- family?.finished();
+ shared?.finished(cs);
  label('finishGoal',R.goalText||'');
  label('title',fmt(time));
  label('result',outcome+(R.goalText||course<2?'':win?'Goal beaten! ':'Goal '+fmt(goalTime())+' · ')+(who?'Bodhi':'Brooks')+' · '+(bike?'Bike':'Scooter')+' · '+(hard?'Hard':'Normal')+' · '+R.bonus+' boost'+(R.bonus===1?'':'s')+' · '+(R.hits?R.hits+' bump'+(R.hits===1?'':'s'):'Clean run!'));
@@ -6014,7 +6069,7 @@ function bind(){
  });
  window.addEventListener('keyup',e=>releaseSteer(e.code));
  window.addEventListener('keydown',e=>{
-  if($('settings').open||e.altKey||e.ctrlKey||e.metaKey)return;
+  if($('settings').open||e.target?.tagName==='INPUT'||e.altKey||e.ctrlKey||e.metaKey)return;
   let k=e.code,run=state==='race'||state==='ready';
   if(['ArrowLeft','ArrowRight','ArrowUp','Space'].includes(k)&&run)e.preventDefault();
   if(e.repeat)return;
@@ -6038,7 +6093,7 @@ function bind(){
   if(state==='home'&&(!e.key||e.key.startsWith('dash3d.'))){
    if(!e.key||e.key==='dash3d.raceBest')raceBest=pref('raceBest')==='1';
    if($('settings').open&&(!$('scoresPage').hidden||!$('choicePage').hidden)){
-    if(!e.key||e.key===storageKey('coursePass'))settingsPage();
+    if(!shared&&(!e.key||e.key===storageKey('coursePass')))settingsPage();
     scores()
    }
    showProgress()
@@ -6082,7 +6137,7 @@ async function boot(){
  hard=Number(pref('loopMode'))===1&&unlocked(1)>=0?1:0;who=Number(pref('rider'))===1?1:0;
  const last=+pref('place',0);selectPath([0,1,2,3].includes(last)&&!isLocked(last,hard)?last:isLocked(0,hard)?unlocked():0);
  bike=Number(pref('vehicle'))===1?1:0;cam=Number(pref('view'))===1?1:0;
- menuCourse();bind();soundbutton();homeScreen();showStreet();family?.start();
+ menuCourse();bind();soundbutton();homeScreen();showStreet();shared?.start();
  // Decode textures while the browser paints the actual menu. Wait for
  // one paint before compiling the shaders and building the street.
  const paint=new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
@@ -6092,302 +6147,213 @@ async function boot(){
  if(!api){failure('This ride needs WebGL 2. Try Safari, or turn on graphics acceleration in Chrome’s System settings and relaunch Chrome.');return}
  world();initGL(api,atlas,sky,mobile,beach);sceneReady()
 }
-// Installed only in the hosted edition. Device preferences never leave the browser.
-family=(()=>{
- const endpoint='https://gogo-ride-sync.jttyler1010.chatgpt.site/v1';
- const ids=['Create','Join','Fresh','Watch','Player','Parent','Retry','Leave'];
- const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
- const validKey=k=>typeof k==='string'&&/^[a-f0-9]{32}$/.test(k);
- const randomKey=()=>hex(crypto.getRandomValues(new Uint8Array(16)));
- const scope=id=>'profile.'+id.slice(0,16)+'.';
- const linkKey='linkedRide';
- let current,invite,cutoff=0,busy=false,watch=false,dirty=0,again=false,viewRev=-1;
- let message='Connecting…',checking=false,leaving=false;
- const safeCut=t=>Number.isSafeInteger(+t)&&+t>0&&+t<=Date.now()?+t:0;
- function getLink(){
-  let link;
-  try{link=JSON.parse(pref(linkKey))}catch{}
-  if(validKey(link?.key)&&(!link.child||validKey(link.child)))return link;
-  return null
- }
- current=getLink();
- if(current){profileScope=scope(current.key);cutoff=safeCut(current.before)}
- const version=()=>({rev:+pref('cloud.rev',0),generation:+pref('cloud.generation',0)});
- const onFamily=()=>$('settings').open&&!$('familyPage').hidden;
- const canSave=()=>{
-  try{const k='dash3d.storageTest';localStorage.setItem(k,'yes');localStorage.removeItem(k);return true}catch{return false}
- };
- function setStatus(s){
-  message=s;
-  if(onFamily()&&!watch&&!leaving&&!invite){
-   label('familyStatus',s);
-   if(current&&!current.child)display({...snapshot(),mask:codeMask()})
-  }
-  status()
- }
+// Hosted edition only. A new namespace keeps older guest and private saves
+// intact. The only family information on this page is the public game art.
+shared=(()=>{
+ const url='https://gogo-ride-sync.jttyler1010.chatgpt.site/v2';
+ raceScope='site2.';
+ const read=(k,fallback)=>{try{return JSON.parse(pref('cloud.'+k))??fallback}catch{return fallback}};
+ const write=(k,v)=>save('cloud.'+k,JSON.stringify(v));
+ let row=read('state',null)??{rev:-1,generation:0,data:{wins:[4,2],mask:0,pbs:{},boards:Array.from({length:8},()=>[])}};
+ let pending=read('pending',[]),working=false,rerun=false,editing=false,code='',editRev,session=0;
+ let network='Connecting…',tab=0,mode=0,back='',previous=null;
+ const raceId=()=>2*course+hard;
+ const uid=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+ const tokenId=()=>previous?.token;
+ const best=()=>row.data.boards[2*tab+mode];
+ const isResult=()=>state==='finish'&&previous?.ride===R;
  function status(){
-  label('familyButton',current?(current.child?'My profile':'Player profile')+' · '+message:'Family saves')
+  label('onlineState','One game for everyone · '+network);
+  if(!$('boardPage').hidden)drawBoard()
  }
- function error(msg=''){
-  label('syncError',msg);show('syncError',!!msg)
- }
- function showButtons(options){
-  for(let key of ids)show('family'+key,options.includes(key));
-  $('familyLink').value='';show('familyLink',false)
- }
- const offline='No connection. Your progress is safe on this device. Try again when online.';
- async function request(link,op,params={}){
-  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
+ function setNet(text){network=text;status()}
+ function error(text){label('syncError',text);show('syncError',!!text)}
+ async function request(payload){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),9500);
   try{
-   const reply=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},credentials:'omit',cache:'no-store',
-    referrerPolicy:'no-referrer',signal:controller.signal,keepalive:op==='merge',
-    body:JSON.stringify({key:link.key,op,...params})});
-   if(reply.status===403)throw Error('link');
-   const row=await reply.json();
-   if(reply.status===409&&row.data)return {...row,conflict:true};
-   if(!reply.ok||!row.data?.wins||!row.data.pbs||row.role!==(op!=='view'&&link.child?'parent':'player'))throw Error('sync');
-   return row
+   const res=await fetch(url,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:controller.signal,keepalive:payload.op==='finish',body:JSON.stringify(payload)});
+   const out=await res.json();
+   if([400,403].includes(res.status))return {error:out.error||'invalid'};
+   if((!res.ok&&res.status!==409)||out.data?.boards?.length!==8||!Number.isInteger(out.rev))throw Error('sync');
+   return out
   }finally{clearTimeout(timer)}
  }
- // Index by course, difficulty and vehicle. Preserve the rider of each PB.
- function snapshot(before=0,recover=false,existing=null){
-  const pbs={},times={},counts=[wins(0),wins(1)];
-  if(before)counts[0]=Math.min(counts[0],3);
-  if(existing){
-   for(const h of [0,1])counts[h]=Math.max(counts[h],existing.wins[h]);
-   // A second device may hold a missing prerequisite. Only use archived
-   // results as additional evidence, never new code-only rides on the server.
-   if(before)for(const [i,[cs,,stamp]] of Object.entries(existing.pbs)){
-    if(i<12&&stamp<=before)times[i]=cs/100
-   }
+ // Project confirmed records plus offline finishes onto the game's original
+ // time keys. Leave device input, camera, sound, and rider preferences local.
+ function project(){
+  const data=row.data,counts=data.wins.slice(),pbs={...data.pbs};
+  for(const p of pending){
+   if(p.generation!==row.generation)continue;
+   const c=p.race>>1,h=p.race%2,v=p.bike,i=2*p.race+v;
+   if(!pbs[i]||pbs[i][0]>p.cs)pbs[i]=[p.cs,p.who,1e9+p.order];
+   if(data.mask!==allSlots&&counts[h]===c&&!(h&&c===3)&&
+      !needsWins(c,h,counts[0],counts[h]).length&&meetsGoal(p.cs/100,c,h,v))counts[h]++;
   }
+  for(let h of [0,1])save(progressKey(h),counts[h]);
   for(let i=0;i<16;i++){
-   const c=i>>2,h=(i>>1)&1,v=i&1,t=record(v,c,h);
-   if(!t||!hundredths(t)||hundredths(t)>8640000||before&&c===3)continue;
-   let held;
-   try{held=JSON.parse(pref(timeKey(v,c,h)+'.holder'))}catch{}
-   const match=held?.time===t&&held.bike===v,stamp=match&&Number.isSafeInteger(held.setAt)&&held.setAt>0?held.setAt:0;
-   if(before&&stamp>before)continue;
-   pbs[i]=[hundredths(t),match&&[0,1].includes(held.who)?held.who:-1,stamp];
-   if(!match||!held.assisted)times[i]=Math.min(times[i]||Infinity,hundredths(t)/100)
+   const v=i%2,k=timeKey(v,i>>2,(i>>1)%2),p=pbs[i];
+   save(k,p?p[0]/100:null);
+   save(k+'.holder',p?JSON.stringify({time:p[0]/100,bike:v,who:p[1],setAt:p[2]}):null)
   }
-  return {wins:recover?recoverable(counts,(c,h,v)=>times[4*c+2*h+v]):counts,pbs}
+  rememberWins();setMask(data.mask);save('checkedCove',1);save('checkedRanch',1)
  }
- function display(data){
-  const [n,h]=data.wins;
-  for(let c=0;c<4;c++)for(const mode of [0,1]){
-   const i=4*c+2*mode,open=!needsWins(c,mode,n,mode?h:n).length||!!(data.mask&slot(c,mode));
-   const best=Math.min(data.pbs[i]?.[0]||Infinity,data.pbs[i+1]?.[0]||Infinity);
-   const id='family'+c+mode;
-   label(id,Number.isFinite(best)?fmt(best/100)+(open?'':' 🔒'):open?'Open':'Locked');
-   $(id).style.color=open?'var(--ice)':'#b7c9cf'
+ function install(reply){
+  if(!reply.data||reply.rev<row.rev)return;
+  const reset=reply.generation!==row.generation;
+  row={rev:reply.rev,generation:reply.generation,data:reply.data};
+  write('state',row);
+  if(reset){
+   pending=pending.filter(p=>p.generation===row.generation);write('pending',pending);
+   previous=null;show('newScore',false)
+  }
+  project();
+  if(state==='home')showProgress();
+  if($('settings').open){
+   if(!$('scoresPage').hidden)scores();
+   if(!$('boardPage').hidden)drawBoard()
   }
  }
- function updateMenu(){
-  if(state!=='home')return;
-  showProgress();
-  if($('settings').open&&!$('scoresPage').hidden){scores();codeControlsIfChanged()}
- }
- function codeControlsIfChanged(){
-  if($('courseCode').value)return;
-  codeControls()
- }
- // Old or offline clients can't undo a reset. Union equal-generation progress
- // so a late response cannot erase a PB set while the request was in flight.
- function install(row,fresh=false){
-  const last=version();
-  if(!fresh&&row.rev<last.rev)return;
-  if(fresh||row.generation!==last.generation)eraseProgress();
-  const {wins:counts,mask,pbs}=row.data;
-  for(let h of [0,1])if(counts[h]>wins(h))save(progressKey(h),counts[h]);
-  for(const [i,[cs,rider,stamp]] of Object.entries(pbs)){
-   const c=i>>2,h=(i>>1)&1,v=i&1,key=timeKey(v,c,h),local=hundredths(record(v,c,h));
-   if(local&&local<cs)continue;
-   save(key,cs/100);
-   save(key+'.holder',JSON.stringify({time:cs/100,who:rider,bike:v,setAt:stamp}))
-  }
-  rememberWins();setMask(mask);save('checkedCove',1);save('checkedRanch',1);
-  save('cloud.generation',row.generation);save('cloud.rev',row.rev);
-  updateMenu()
- }
- function stillLinked(key){
-  return key&&key===current?.key&&key===getLink()?.key
+ // Each finish has its own id. Adding initials just resubmits that finish.
+ // Serialize posts and keep the unsent queue across failed connections.
+ function queue(item){
+  const found=pending.findIndex(p=>p.token===item.token);
+  if(found<0)pending.push({...item});else pending[found]={...item};
+  write('pending',pending);project();setNet('Saving…');syncNow()
  }
  async function syncNow(){
-  if(!current||!stillLinked(current.key))return;
-  if(busy){again=true;return}
-  const link=current,stamp=dirty,base=version();
-  busy=true;
+  if(working||editing){rerun=true;return}
+  working=true;
   try{
-   const row=await request(link,'merge',{...base,data:snapshot()});
-   if(!stillLinked(link.key))return;
-   install(row);
-   if(stamp===dirty)save('cloud.pending',null);
-   setStatus('Synced')
-  }catch{if(stillLinked(link.key))setStatus('Offline')}
-  finally{
-   busy=false;
-   if(again){again=false;syncNow()}
-  }
- }
- function finished(){
-  if(!current)return;
-  dirty++;save('cloud.pending',1);setStatus('Saving…');syncNow()
- }
- function familyMenu(){
-  watch=leaving=false;error();settingsSection('familyPage',!current?'Family saves':current.child?'My profile':'Player profile');
-  show('familyTable',false);
-  label('familyBack','Back');
-  if(invite){
-   const player=!invite.child,canImport=player&&!current&&!pref('joined.'+invite.key.slice(0,16));
-   label('settingsTitle',player?'Link player profile':'Link my profile');
-   label('familyNote',current?'Switch profiles on this browser? The two saves will stay separate.':
-    canImport?'Bring this browser’s earned rides and best times into the player profile. Code unlocks stay separate.':
-    'Use the shared save on this device. Your local records will stay separate.');
-   label('familyStatus',canImport&&invite.before?'Recovery through '+new Date(invite.before).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+'. DD Ranch times excluded.':canImport?'Saved here on this browser':'');
-   if(canImport){
-    const original=snapshot(invite.before,true);
-    show('familyTable',true);display(original);
-    if(!Object.keys(original.pbs).length&&!original.wins.some(Boolean)){
-     label('familyStatus','No earlier rides found in this browser. Linking still brings in progress from other devices.')
+   do{
+    rerun=false;
+    const item=pending[0],reply=await request(item||{op:'read'});
+    if(item&&item===pending[0]){pending.shift();write('pending',pending)}
+    if(reply.data)install(reply);else project();
+    if(item&&item.token===tokenId()&&isResult()){
+     if(reply.error){
+      label('rankTitle',reply.error==='stale'?'Scores were reset':'Run not ranked');
+      show('rankBadge',false);show('initialForm',false);show('viewRank',true);
+      if(reply.error==='stale'){show('advance',false);show('finishGoal',false)}
+     }else{
+      previous.entry=reply.entry;previous.rank=reply.rank;
+      showResult();
+      if(!R.showRival||!R.rival)label('bestTime',fmt(recordHolder()?.time||item.cs/100))
+     }
     }
-   }
-   label('familyJoin',canImport?'Link & recover':'Link this device');
-   showButtons(canImport?['Join','Fresh']:['Join']);label('familyBack','Cancel');
-   $('familyJoin').focus({preventScroll:true})
-  }else if(!current){
-   showButtons(['Create']);
-   label('familyNote','Start here on your own device. You’ll get a private link for your other devices and a separate link for the player. Each profile keeps its own times and unlocks.');
-   label('familyStatus',cutoff?'The player link can recover earlier results and skip DD Ranch times.':'Your original browser save will stay separate.');
-  }else{
-   const parent=!!current.child;
-   showButtons(parent?['Watch','Parent','Player','Retry','Leave']:['Retry','Leave']);
-   label('familyNote',parent?'Use “My link” on your own devices. Use the player link on the player’s phone and iPad. Keep both links private.':'Your scores and open rides sync with the other devices linked to this player.');
-   label('familyStatus',message);
-   label('familyLeave','Unlink this device');
-   if(!parent){show('familyTable',true);display({...snapshot(),mask:codeMask()})}
-  }
- }
- async function guard(fn){
-  if(checking)return;
-  checking=true;error();
-  const buttons=[...ids.map(k=>'family'+k),'familyBack','saveChoices','confirmClear','disableCode','cancelChoices','cancelClear'];
-  for(const id of buttons)$(id).disabled=true;
-  if(onFamily())label('familyStatus',watch?'Checking…':'Syncing…');
-  try{await fn()}catch(e){error(e.message==='link'?'That link did not work. Copy a fresh link from the original device.':offline)}
-  finally{
-   checking=false;for(const id of buttons)$(id).disabled=false
-  }
- }
- async function connect(create,withLocal){
-  if(!canSave())return error('Enable browser storage before linking this device.');
-  if(current&&pref('cloud.pending'))return error('Sync your current profile before switching.');
-  const link=create?{key:randomKey(),child:randomKey(),before:cutoff}:invite;
-  if(!link||!onFamily())return;
-  const old=current;
-  let row=await request(link,create?'create':'read',create?{child:link.child}:{});
-  if(withLocal&&!old&&!link.child&&!pref('joined.'+link.key.slice(0,16))&&!row.generation){
-   const data=snapshot(link.before,true,row.data);
-   row=await request(link,'merge',{generation:row.generation,data})
-  }
-  if(!onFamily()||old!==current)return;
-  profileScope=scope(link.key);current=link;cutoff=link.before;invite=null;
-  install(row,true);save('cloud.pending',null);save('joined.'+link.key.slice(0,16),1);
-  save(linkKey,JSON.stringify(current));
-  setStatus('Synced');familyMenu();
-  label('familyStatus',create?'Ready. Copy each link to the right devices.':'Linked · '+Object.keys(row.data.pbs).length+' saved times');
-  $('familyBack').focus({preventScroll:true})
- }
- async function copy(player){
-  if(!current?.child)return;
-  const tag=player?'player='+current.child:'parent='+current.key+'.'+current.child;
-  const url='https://gogobrooksnbo.com/#'+tag+(current.before?'~'+current.before:'');
-  try{
-   await navigator.clipboard.writeText(url);
-   label('familyStatus',player?'Player link copied. Open it on both player devices.':'Your private link is copied. Open it on your other device.')
+    if(!item&&reply.error)throw Error('sync')
+   }while(pending.length||rerun);
+   setNet('Synced')
   }catch{
-   const input=$('familyLink');input.value=url;show('familyLink',true);input.focus();input.select();
-   label('familyStatus','Copy this private link and keep it safe.')
+   setNet(pending.length?'Offline · Waiting to save':'Offline');
+   if(isResult()&&previous.rank)label('rankTitle',previous.item.tag?'Initials queued':'Offline · Top 5 pending')
+  }finally{working=false}
+ }
+ function showResult(){
+  if(!isResult())return;
+  const {rank,skip,item}=previous;
+  show('newScore',!!rank);if(!rank)return;
+  show('rankBadge',true);label('rankBadge','#'+rank);
+  label('rankTitle',item.tag?item.tag+' · '+fmt(item.cs/100):skip?'Time saved':rank===1?'Fastest time!':'You made the top 5!');
+  show('initialForm',!skip&&!item.tag);show('viewRank',skip||!!item.tag)
+ }
+ function finished(cs){
+  const race=raceId(),list=row.data.boards[race],rank=1+list.filter(t=>t.cs<=cs).length;
+  const item={op:'finish',generation:R.siteGen??row.generation,token:uid(),race,cs,who,bike,tag:'',order:Date.now()};
+  previous={ride:R,token:item.token,item,rank:rank<=5?rank:0,skip:false};
+  $('initials').value='';$('saveTag').disabled=true;
+  showResult();queue(item)
+ }
+ function letters(){
+  const el=$('initials');el.value=el.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,3);
+  $('saveTag').disabled=!el.value;return el.value
+ }
+ function submit(e){
+  e.preventDefault();
+  if(!isResult()||previous.item.tag||!previous.rank||previous.skip)return;
+  const tag=letters();if(!tag)return;
+  previous.item.tag=tag;showResult();queue(previous.item);
+  $('viewRank').focus({preventScroll:true})
+ }
+ function drawBoard(){
+  const times=best();
+  for(let i=0;i<4;i++)$('board'+i).setAttribute('aria-pressed',String(i===tab));
+  for(let i=0;i<2;i++)$(i?'boardHard':'boardNormal').setAttribute('aria-pressed',String(i===mode));
+  $('leaders').setAttribute('aria-label',raceName(tab,mode)+' top five');
+  for(let i=0;i<5;i++){
+   const v=times[i],id='place'+i;
+   $(id).setAttribute('data-full',String(!!v));
+   $(id).setAttribute('data-mine',String(!!v&&previous?.entry===v.id));
+   label(id+'Tag',v?v.tag||'Rider':'—');
+   label(id+'Ride',v?v.bike?'Bike':'Scooter':'—');
+   label(id+'Who',v?v.who?'Bodhi':'Brooks':'');
+   label(id+'Time',v?fmt(v.cs/100):'—')
   }
+  label('boardState',network!=='Synced'?network:isLocked(tab,mode)?'This race is locked.':!times.length?'Be the first to post a time!':'Fastest five rides across all devices')
  }
- async function view(){
-  if(!current?.child||!onFamily())return;
-  watch=true;viewRev=-1;settingsSection('familyPage','Player progress');
-  label('familyNote','Read only · Best times and unlocked rides on the player’s devices.');
-  label('familyStatus','Checking…');showButtons(['Retry']);show('familyTable',false);
-  await refreshView()
+ function openBoard(from){
+  back=from;tab=course;mode=hard;settingsSection('boardPage','Top 5 times');drawBoard();
+  if(!$('settings').open)$('settings').showModal();
+  $('boardDone').focus({preventScroll:true});syncNow()
  }
- async function refreshView(){
-  if(!watch||!current?.child||!onFamily())return;
-  const link=current,row=await request(link,'view');
-  if(!watch||!onFamily()||current!==link||row.rev<viewRev)return;
-  viewRev=row.rev;display(row.data);show('familyTable',true);
-  label('familyStatus','Updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',second:'2-digit'}))
+ function screen(home){
+  show('trophy',home);
+  if(state!=='finish')show('newScore',false);
+  if(home&&previous&&!working)syncNow()
  }
- function leave(){
-  if(pref('cloud.pending'))return error('Sync your last ride before unlinking.');
-  if(!leaving){
-   showButtons(['Leave']);leaving=true;label('familyLeave','Yes, unlink');label('familyBack','Cancel');
-   label('familyStatus','You’ll need the private link to reconnect.');
-   label('familyNote','Return to this browser’s original save? Shared records will stay intact.');
-   return
-  }
-  save(linkKey,null);current=null;profileScope='';cutoff=0;leaving=false;restoreWins();updateMenu();settingsPage()
- }
- async function change(mask){
-  if(busy)return error('A sync is finishing. Try again in a moment.');
-  const link=current;if(!stillLinked(link?.key))return;
-  busy=true;
+ function begin(){R.siteGen=row.generation}
+ async function manage(op,fields={}){
+  if(editing||!$('settings').open)return;
+  if(pending.length){error('Waiting for your latest ride to save. Try again shortly.');syncNow();return}
+  editing=true;const ticket=session;
+  error('');for(const k of ['saveChoices','confirmClear','applyShared'])$(k).disabled=true;
   try{
-   const reset=mask===null;
-   const row=await request(link,reset?'reset':'merge',reset?version():{...version(),data:{...snapshot(),mask}});
-   if(!stillLinked(link.key))return;
-   install(row);setStatus('Synced');
-   if(row.conflict){settingsPage();error('The other device just saved. Review the updated rides and try again.');return}
-   if(reset){save('cloud.pending',null);afterClear()}else settingsPage()
-  }finally{busy=false;if(again){again=false;syncNow()}}
+   const reply=await request({op,...fields});install(reply);
+   if(ticket!==session||!$('settings').open)return;
+   if(reply.error==='code'){
+    $('courseCode').setAttribute('aria-invalid','true');show('codeError',true);
+    $('courseCode').focus();$('courseCode').select();return
+   }
+   if(reply.error){settingsPage();error('The standings changed. Check the latest times and try again.');return}
+   setNet('Synced');
+   if(op==='authorize'){
+    code=fields.code;editRev={rev:reply.rev,generation:reply.generation};chooseUnlocks()
+   }else if(op==='reset'){code='';afterClear()}
+   else{code='';settingsPage()}
+  }catch{error('Can’t reach the game right now. Try again when online.')}
+  finally{
+   editing=false;for(const k of ['saveChoices','confirmClear','applyShared'])$(k).disabled=false;
+   if(rerun)syncNow()
+  }
  }
- function openLink(){
-  const match=/^#(family|parent|player)(?:=([0-9a-f]{32})(?:\.([0-9a-f]{32}))?)?(?:~(\d{13}))?$/.exec(location.hash);
-  if(!match)return;
-  history.replaceState(null,'',location.pathname+location.search);
-  if(state!=='home')return;
-  const [,type,key,child,stamp]=match;
-  if(type==='family'){if(!current)cutoff=safeCut(stamp)}
-  else if(validKey(key)&&!!child===(type==='parent')){
-   invite=current?.key===key?null:{key,child,before:safeCut(stamp)}
-  }else return;
-  openSettings();familyMenu()
- }
+ function authorize(text){manage('authorize',{code:text.toUpperCase().replace(/[\s-]/g,'')})}
  function start(){
-  show('familyButton',true);status();
-  $('familyButton').onclick=()=>{familyMenu();if(current)syncNow()};
-  $('familyCreate').onclick=()=>guard(()=>connect(true,false));
-  $('familyJoin').onclick=()=>guard(()=>connect(false,true));
-  $('familyFresh').onclick=()=>guard(()=>connect(false,false));
-  $('familyPlayer').onclick=()=>copy(true);$('familyParent').onclick=()=>copy(false);
-  $('familyWatch').onclick=()=>guard(view);
-  $('familyRetry').onclick=()=>guard(async()=>{if(watch)await refreshView();else{await syncNow();familyMenu()}});
-  $('familyLeave').onclick=leave;
-  $('familyBack').onclick=()=>{error();if(watch||leaving)familyMenu();else {invite=null;settingsPage()}};
-  $('settings').addEventListener('close',()=>{error();invite=null;watch=false;show('familyLink',false);$('familyLink').value=''});
-  $('settings').addEventListener('cancel',e=>{if(checking)e.preventDefault()});
-  window.addEventListener('hashchange',openLink);
+  function stripInvite(){
+   if(/^#(family|parent|player)(?:[=~]|$)/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)
+  }
+  stripInvite();window.addEventListener('hashchange',stripInvite);
+  $('trophy').onclick=()=>openBoard('home');
+  $('viewRank').onclick=()=>openBoard('finish');
+  $('scoreLink').onclick=()=>openBoard('settings');
+  $('boardDone').onclick=()=>back==='settings'?settingsPage():$('settings').close();
+  for(let i=0;i<4;i++)$('board'+i).onclick=()=>{tab=i;drawBoard()};
+  $('boardNormal').onclick=()=>{mode=0;drawBoard()};
+  $('boardHard').onclick=()=>{mode=1;drawBoard()};
+  $('initials').oninput=letters;$('initialForm').onsubmit=submit;
+  $('skipTag').onclick=()=>{if(isResult()){previous.skip=true;showResult()}};
+  $('settings').addEventListener('close',()=>{code='';session++;$('courseCode').value=''});
+  const check=()=>{if(!document.hidden&&(pending.length||state==='home'||state==='finish'&&!$('boardPage').hidden))syncNow()};
+  document.addEventListener('visibilitychange',check);
+  window.addEventListener('online',check);
+  window.addEventListener('pageshow',e=>{if(e.persisted)check()});
   window.addEventListener('storage',e=>{
-   if((e.key===storageKey(linkKey)||!e.key)&&getLink()?.key!==current?.key)location.reload()
+   if(e.key!==storageKey('cloud.state')||!e.newValue)return;
+   const newer=read('state',null);
+   if(newer&&newer.rev>row.rev)install(newer)
   });
-  const resume=()=>{
-   if(!current||document.hidden)return;
-   if(watch&&onFamily()){if(!checking)guard(refreshView)}
-   else if(!checking&&state==='home'&&(!$('settings').open||!$('scoresPage').hidden||onFamily()))syncNow()
-  };
-  document.addEventListener('visibilitychange',resume);
-  window.addEventListener('online',resume);
-  window.addEventListener('pageshow',e=>{if(e.persisted)resume()});
-  setInterval(resume,15000);
-  openLink();resume()
+  setInterval(check,12000);syncNow()
  }
- return {start,status,finished,edit:mask=>guard(()=>change(mask)),reset:()=>guard(()=>change(null))}
+ project();
+ return {start,status,finished,begin,screen,authorize,edit:mask=>manage('edit',{mask,code,...editRev}),reset:()=>manage('reset',{code,...editRev})}
 })();
 
 boot().catch(e=>{console.error(e);failure('Unable to load the 3D scene. '+(e.message||'Try reopening in a browser.'))})
@@ -6396,7 +6362,7 @@ boot().catch(e=>{console.error(e);failure('Unable to load the 3D scene. '+(e.mes
 </script><script>
 // Keep the downloadable game entirely offline. Only this website checks for releases.
 (() => {
-  const build = 'ba9297249561aa1c';
+  const build = '704edbc1041da990';
   const home = document.getElementById('home');
   const settings = document.getElementById('settings');
   let pending = '', busy = false, leaving = false;
