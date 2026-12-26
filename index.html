@@ -232,24 +232,14 @@ kbd{font:inherit;border:1px solid #fff8;border-radius:.345em;background:#102c3b7
  .choices button{background:#071e2f;color:#e1eaf2;min-height:42px;width:100%;border:1px solid #ffffff55;border-radius:.66em;font-size:.94em;font-weight:800}
  .choices button[aria-pressed=true]{color:#072735;background:var(--ice);border-color:var(--ice)}
  .choices button[disabled]{background:none;color:#a2bbbF;border:1px dashed #ffffff32;cursor:default}
- #trophy{gap:.58em;text-align:left;font-size:clamp(15px,1.2vw,20px);font-weight:930;background:var(--sun);color:#092739;border-radius:1em;border:1px solid #ffefaa;box-shadow:0 3px 0 #d58627,0 5px 13px #13223835;padding:.55em .92em;line-height:1.13}
-#trophy svg{width:1.81em;height:1.81em;stroke-width:1.95}
-#trophy small{display:block;font-size:.78em;font-weight:815;margin-top:.14em}
-#boardRiders{border-radius:.78em;text-align:left;font-weight:900;background:var(--sun);color:#102b40;padding:.56em .69em;line-height:1.16;gap:.67em;font-size:clamp(14px,3.7vw,.95em)}
+ #boardRiders{border-radius:.78em;text-align:left;font-weight:900;background:var(--sun);color:#102b40;padding:.56em .69em;line-height:1.16;gap:.67em;font-size:clamp(14px,3.7vw,.95em)}
 #boardRiders small{display:block;font-size:.83em;margin-top:.12em}
 #boardRiders svg{margin-left:auto}
 .faceStack{display:flex;align-items:center}
 .faceStack img{width:2.29em;border:2px solid #fff;border-radius:50%}
 .faceStack img+img{margin-left:-.62em}
-@media(max-aspect-ratio:94/100){
- #trophy{position:absolute;right:0;top:calc(100% + 10px);font-size:clamp(12px,3.41vw,18px);white-space:nowrap;gap:.4em;padding:.56em .63em;border-radius:.89em}
- #trophy svg{width:1.6em;height:1.6em}
- #mast .logo{max-width:51.5vw}
- #trophy{max-width:38.5vw}
- #trophy small{letter-spacing:-.015em}
-}
-@media(max-width:360px){#trophy{font-size:11.4px}#boardRiders{gap:.42em;padding:.6em .57em}.faceStack img{width:2.05em}}
-@media(max-height:535px) and (min-aspect-ratio:95/100){#trophy{font-size:12px}}
+@media(max-aspect-ratio:94/100){#mast .logo{max-width:51.5vw}}
+@media(max-width:360px){#boardRiders{gap:.42em;padding:.6em .57em}.faceStack img{width:2.05em}}
 #settings:has(#boardPage:not([hidden])){width:min(24.5em,94vw);padding:1.24em}
 #settings .sharedInfo{color:#b8d4de;font-size:max(13px,.72em);font-weight:680;line-height:1.32}
 #scoreLink{color:var(--ice);background:#5cffdf10;border-color:#5cffdf59}
@@ -289,7 +279,76 @@ kbd{font:inherit;border:1px solid #fff8;border-radius:.345em;background:#102c3b7
 #initialForm button:focus-visible,#initials:focus{outline:2px solid var(--sun)}
 #panel:has(#newScore:not([hidden])) .card{padding:1.15em 1.45em;gap:.66em;max-height:94dvh}
 @media(max-height:535px){#newScore{padding:.42em .64em}#settings:has(#boardPage:not([hidden])){padding:1em}#boardPage{gap:.5em}}
-@media(max-width:375px){#tools{gap:4px}#tools:has(#trophy:not([hidden])) .disk{width:34px;height:34px}#mast .logo{width:53vw}#mast .eyebrow{letter-spacing:.12em}#settings:has(#boardPage:not([hidden])){padding:1em}.card:has(#newScore:not([hidden])){width:94vw}}
+@media(max-width:375px){#tools{gap:4px}#tools:has(#homeStandings:not([hidden])) .disk{width:34px;height:34px}#mast .logo{width:53vw}#mast .eyebrow{letter-spacing:.12em}#settings:has(#boardPage:not([hidden])){padding:1em}.card:has(#newScore:not([hidden])){width:94vw}}
+
+/* Keep this attached to the corner controls, outside the ride picker. */
+#homeStandings{
+ position:absolute;top:calc(100% + clamp(10px,2vh,21px));right:0;
+ font-size:clamp(12px,min(1.42vw,2.35vh),21px);width:14.35em;
+ color:white;background:linear-gradient(155deg,#12354af7,#081d32f2);
+ border:1px solid #c6ebff54;border-radius:1.04em;box-shadow:0 .36em 1em #031b3340;
+ font-variant-numeric:tabular-nums;white-space:nowrap
+}
+#homeStandings button{width:100%;touch-action:manipulation}
+#trophy{display:block;text-align:left;border-radius:1em 1em 0 0;padding:.82em .88em .55em}
+.topHeading{display:flex;align-items:center;gap:.41em;color:var(--sun)}
+.topHeading svg{width:1.24em;height:1.24em}
+.topHeading b{font-weight:940;letter-spacing:-.02em;font-size:1.04em}
+.topHeading .moreTimes{width:.87em;height:.87em;color:#bcdee9}
+#homeMode{color:var(--ice);font-weight:820;font-size:.76em;margin-left:auto}
+#homeCourse{display:block;color:#deecf4;font-size:.79em;line-height:1.24;font-weight:725;margin:.38em 0 .74em}
+#homeRanks{display:block}
+.homeRow{
+ display:grid;align-items:center;grid-template-columns:1.5em 1fr 1.34em 4.54em;
+ gap:.5em;line-height:1.1;height:2.15em;border-top:1px solid #d3e7ef26;font-weight:780
+}
+.homeRow b{font-size:.74em;display:grid;place-items:center;background:#ffffff12;color:#d4e5f1;border-radius:50%;width:1.77em;height:1.77em}
+.homeRow:first-child b{background:var(--sun);color:#453109}
+.homeRow:nth-child(2) b{background:#d4e5f1;color:#163148}
+.homeRow:nth-child(3) b{background:#ecab7c;color:#452315}
+.homeRow>span{font-size:.9em;letter-spacing:.024em}
+.homeRow svg{color:#b2d1e3;width:100%;height:1.1em}
+.homeRow strong{font-weight:860;letter-spacing:.006em;justify-self:end}
+.homeRow:first-child strong{color:var(--sun)}
+#homeEmpty{display:block;border-top:1px solid #d3e7ef26;padding:.88em 0 .32em;font-size:.85em;font-weight:720;line-height:1.2;white-space:normal}
+#homeUnlock{gap:.48em;font-weight:880;font-size:.87em;min-height:2.8em;background:var(--sun);color:var(--ink);border-radius:0 0 1.1em 1.1em;box-shadow:0 .18em 0 #d58627}
+#homeUnlock svg{width:1.16em;height:1.16em;stroke-width:2.8}
+@media(hover:hover){#trophy:hover{background:#ffffff0d}#homeUnlock:hover{background:#ffe782}}
+/* Compact all five places above the selector on phones and vertical tablets. */
+@media(max-aspect-ratio:139/100),(max-width:730px),(max-height:535px){
+ #homeStandings{font-size:clamp(10.5px,min(3.38vw,1.84vh),18px);width:min(38.6vw,11.55em);top:calc(100% + 10px)}
+ #trophy{padding:.58em .62em .35em}
+ .topHeading{gap:.28em}
+ .topHeading b{font-size:1em}
+ .topHeading b span,.homeRow svg{display:none}
+ .topHeading .moreTimes{width:.79em}
+ #homeMode{font-size:.83em}
+ #homeCourse{font-size:.86em;margin:.4em 0 .55em}
+ .homeRow{height:1.95em;grid-template-columns:1.4em 1fr auto;gap:.36em}
+ .homeRow strong{letter-spacing:-.014em}
+ .homeRow>span{letter-spacing:0;font-size:.89em}
+ #homeUnlock{min-height:2.85em;gap:.17em;font-size:.86em}
+}
+@media(max-width:375px),(max-aspect-ratio:94/100) and (max-height:650px){
+ #homeCourse{display:none}
+ .topHeading{margin-bottom:.49em}
+ #homeUnlock{min-height:2.9em}
+}
+@media(max-aspect-ratio:94/100) and (max-height:570px){
+ #homeStandings{top:calc(100% + 6px)}
+ .homeRow{height:1.76em}
+}
+@media(min-aspect-ratio:95/100) and (max-height:535px), (min-aspect-ratio:95/100) and (max-width:730px){
+ #homeStandings{font-size:clamp(10.5px,min(1.86vw,3.58vh),15px);width:11.55em}
+
+}
+@media(min-aspect-ratio:95/100) and (max-aspect-ratio:139/100){
+ #homeStandings{font-size:clamp(10.5px,1.49vw,18px);width:11.55em}
+}
+@media(min-aspect-ratio:95/100) and (max-height:535px){
+ #home #mast .logo{width:72%;font-size:inherit;margin:0 0 .4em}
+ #homeStandings{top:calc(100% + 8px)}
+}
 
  #settings #syncError{color:#ffdb93;font-size:.86em;font-weight:700}
  #boardPage button:disabled{opacity:.65}
@@ -472,7 +531,25 @@ kbd{font:inherit;border:1px solid #fff8;border-radius:.345em;background:#102c3b7
 </section>
 <div id="tools">
  
-<button id="trophy" aria-label="Top times and unlock characters" aria-haspopup="dialog" title="Top times and unlock characters" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0zm0 2H2v2q0 4 5 4m11-6h4v2q0 4-5 4m-5 3v4m-4 3h8l-1-3H9z"/></svg><span>Top times<small>Unlock characters</small></span></button>
+<div id="homeStandings" hidden>
+ <button id="trophy" type="button" aria-haspopup="dialog" aria-describedby="homeRanks homeEmpty">
+  <span class="topHeading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v5a6 6 0 0 1-12 0zm0 2H2v2q0 4 5 4m11-6h4v2q0 4-5 4m-5 3v4m-4 3h8l-1-3H9z"/></svg><b>Top 5<span> times</span></b><span id="homeMode"></span><svg class="moreTimes" viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></span>
+  <span id="homeCourse"></span>
+  <span id="homeRanks" hidden><span class="homeRow" id="homeRank0" hidden>
+   <b>1</b><span id="homeTag0"></span><svg aria-hidden="true"><use id="homeRide0" href="#scoot"/></svg><strong id="homeTime0"></strong>
+  </span><span class="homeRow" id="homeRank1" hidden>
+   <b>2</b><span id="homeTag1"></span><svg aria-hidden="true"><use id="homeRide1" href="#scoot"/></svg><strong id="homeTime1"></strong>
+  </span><span class="homeRow" id="homeRank2" hidden>
+   <b>3</b><span id="homeTag2"></span><svg aria-hidden="true"><use id="homeRide2" href="#scoot"/></svg><strong id="homeTime2"></strong>
+  </span><span class="homeRow" id="homeRank3" hidden>
+   <b>4</b><span id="homeTag3"></span><svg aria-hidden="true"><use id="homeRide3" href="#scoot"/></svg><strong id="homeTime3"></strong>
+  </span><span class="homeRow" id="homeRank4" hidden>
+   <b>5</b><span id="homeTag4"></span><svg aria-hidden="true"><use id="homeRide4" href="#scoot"/></svg><strong id="homeTime4"></strong>
+  </span></span>
+  <span id="homeEmpty"></span>
+ </button>
+ <button id="homeUnlock" type="button" aria-haspopup="dialog">Unlock characters<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+</div>
 
  <button id="settingsButton" class="disk" aria-label="Settings" title="Settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="1.9" d="m9.9 2-.6 2.4-1.9.9L5 4.4 2.7 8.2 4.6 10v4l-1.9 1.8L5 19.6l2.4-.9 1.9.9.6 2.4h4.2l.6-2.4 1.9-.9 2.4.9 2.3-3.8-1.9-1.8v-4l1.9-1.8L19 4.4l-2.4.9-1.9-.9-.6-2.4Z"/><circle cx="12" cy="12" r="3.5"/></svg></button>
  <button id="audio" class="disk" title="Sound (M)" aria-label="Sound"><svg><use id="speaker" href="#soundon"/></svg></button>
@@ -6281,6 +6358,7 @@ function rewardMessage(fresh,time){
  }
 }
 function showProgress(){
+ shared?.drawHome();
  refreshFamily();
  const locked=isLocked();
  for(let i=0;i<names.length;i++){
@@ -6865,7 +6943,25 @@ shared=(()=>{
  const archive=()=>coastCourse(tab)?row.data.shortBoards[2*tab+mode-2]:[];
  const best=()=>original?archive():row.data.boards[2*tab+mode];
  const isResult=()=>state==='finish'&&previous?.ride===R;
+ // The trophy panel always follows the race picker. Browsing another
+ // mode or opening an archived board in the dialog cannot change it.
+ function drawHome(){
+  const times=row.data.boards[raceId()];
+  label('homeCourse',names[course]);label('homeMode',modeName());
+  $('trophy').setAttribute('aria-label','Top 5 times for '+raceName(course,hard));
+  show('homeRanks',!!times.length);show('homeEmpty',!times.length);
+  for(let i=0;i<5;i++){
+   const v=times[i];
+   show('homeRank'+i,!!v);
+   label('homeTag'+i,v?v.tag||'Rider':'');
+   label('homeTime'+i,v?fmt(v.cs/100):'');
+   if(v)$('homeRide'+i).setAttribute('href',v.bike?'#bike':'#scoot')
+  }
+  label('homeEmpty',times.length?'':row.rev<0||network.startsWith('Offline')?network:
+   isLocked()?'Race locked':'Set the first time!')
+ }
  function status(){
+  if(state==='home')drawHome();
   label('onlineState','One game for everyone · '+network);
   if(!$('boardPage').hidden)drawBoard()
  }
@@ -7010,7 +7106,8 @@ shared=(()=>{
   $('boardDone').focus({preventScroll:true});syncNow()
  }
  function screen(home){
-  show('trophy',home);
+  show('homeStandings',home);
+  if(home)drawHome();
   if(state!=='finish')show('newScore',false);
   if(home&&previous&&!working)syncNow()
  }
@@ -7050,6 +7147,7 @@ shared=(()=>{
   $('boardRiders').onclick=openFamily;
   $('familyScores').onclick=()=>openBoard('home');
   $('trophy').onclick=()=>openBoard('home');
+  $('homeUnlock').onclick=openFamily;
   $('viewRank').onclick=()=>openBoard('finish');
   $('scoreLink').onclick=()=>openBoard('settings');
   $('boardDone').onclick=()=>back==='settings'?settingsPage():$('settings').close();
@@ -7071,7 +7169,7 @@ shared=(()=>{
   setInterval(check,12000);syncNow()
  }
  project();
- return {start,status,finished,begin,screen,authorize,edit:mask=>manage('edit',{mask,code,...editRev}),reset:()=>manage('reset',{code,...editRev})}
+ return {start,status,drawHome,finished,begin,screen,authorize,edit:mask=>manage('edit',{mask,code,...editRev}),reset:()=>manage('reset',{code,...editRev})}
 })();
 
 boot().catch(e=>{console.error(e);failure('Unable to load the 3D scene. '+(e.message||'Try reopening in a browser.'))})
@@ -7080,7 +7178,7 @@ boot().catch(e=>{console.error(e);failure('Unable to load the 3D scene. '+(e.mes
 </script><script>
 // Keep the downloadable game entirely offline. Only this website checks for releases.
 (() => {
-  const build = 'cdb63e7d102e48c7';
+  const build = 'b8bac1646703f9c0';
   const home = document.getElementById('home');
   const settings = document.getElementById('settings');
   let pending = '', busy = false, leaving = false;
